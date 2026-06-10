@@ -1,7 +1,7 @@
 ---
 title: LaTeX Basic Notes
 date: 2026-06-10 14:00:00 +0800
-categories: [Notes, LaTex]
+categories: [Notes, Development Tools, LaTeX]
 tags: [latex, notes]
 math: true
 ---
