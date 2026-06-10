@@ -1,7 +1,6 @@
 ---
 title: Mac Trackpad
 description: A list of common gestures for the macOS trackpad suitable for archiving and retrieval, covering operations such as clicking, scrolling, zooming, desktop switching, Mission Control, App Exposé, Notification Center, and three-finger dragging.
-author: oliver
 date: 2026-03-06 17:45:00 +0800
 categories: [Notes, Mac Usage]
 tags: [notes, macOS, Trackpad, Gesture, Productivity]
