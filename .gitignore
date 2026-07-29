@@ -24,6 +24,14 @@ package-lock.json
 !.vscode/extensions.json
 !.vscode/tasks.json
 
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+._*
+
 # Misc
 _sass/vendors
 assets/js/dist
