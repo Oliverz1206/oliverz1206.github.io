@@ -73,10 +73,17 @@ script_includes:
           <em>
             {% if authors %}
               {% for author in authors %}
+                {% assign author_name = page.author_names[author] | default: site.data.authors[author].name %}
                 {% if site.data.authors[author].url -%}
-                  <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
+                  <a href="{{ site.data.authors[author].url }}">{{ author_name }}</a>
                 {%- else -%}
-                  {{ site.data.authors[author].name }}
+                  {{ author_name }}
+                {%- endif %}
+                {%- if page.author_affiliations[author] -%}
+                  <sup>{{ page.author_affiliations[author] }}</sup>
+                {%- endif %}
+                {%- if page.equal_contributors contains author -%}
+                  <sup title="Equal contribution">†</sup>
                 {%- endif %}
                 {% unless forloop.last %}{{ '</em>, <em>' }}{% endunless %}
               {% endfor %}
