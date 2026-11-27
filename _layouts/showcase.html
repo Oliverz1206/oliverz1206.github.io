@@ -5,19 +5,49 @@ refactor: true
 ---
 {% include lang.html %}
 
+{% assign showcase_posts = paginator.posts %}
+{% if page.authorship_filter %}
+  {% assign no_posts = '' | split: ',' %}
+  {% assign showcase_posts = site.categories[page.title] | default: no_posts | sort: 'showcase_rank' %}
+  {% unless site.showcase.pagination.sort_reverse == false %}
+    {% assign showcase_posts = showcase_posts | reverse %}
+  {% endunless %}
+{% endif %}
+
 <article class="px-1">
-  <h1 class="dynamic-title">
-    {{ page.title }}
-  </h1>
+  {% if page.authorship_filter %}
+    <div class="publications-heading">
+      <h1 class="dynamic-title">{{ page.title }}</h1>
+      <fieldset id="publication-filter" class="publication-filter" hidden>
+        <legend class="visually-hidden">Filter by author position</legend>
+        <input class="visually-hidden" id="first-author" type="radio" name="author-role" value="first" checked>
+        <label for="first-author">First Author</label>
+        <input class="visually-hidden" id="non-first-author" type="radio" name="author-role" value="other">
+        <label for="non-first-author">Non-First Author</label>
+      </fieldset>
+    </div>
+  {% else %}
+    <h1 class="dynamic-title">{{ page.title }}</h1>
+  {% endif %}
 
   <article class="mb-4">
     {{ content }}
   </article>
 </article>
 
-<div id="post-list" class="flex-grow-1 px-xl-1">
-  {% for post in paginator.posts %}
-    <article class="card-wrapper card">
+<div id="post-list" class="flex-grow-1 px-xl-1"{% if page.authorship_filter %} data-page-size="{{ site.showcase.pagination.per_page | default: 12 }}"{% endif %}>
+  {% for post in showcase_posts %}
+    {% if page.authorship_filter %}
+      {% assign byline = post.author | default: post.authors %}
+      {% assign lead_author = byline | first | default: byline %}
+      {% assign author_role = 'other' %}
+      {% if lead_author == page.authorship_filter %}
+        {% assign author_role = 'first' %}
+      {% elsif post.equal_contributors contains lead_author and post.equal_contributors contains page.authorship_filter %}
+        {% assign author_role = 'first' %}
+      {% endif %}
+    {% endif %}
+    <article class="card-wrapper card"{% if page.authorship_filter %} data-author-role="{{ author_role }}"{% endif %}>
       <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
         {% assign card_body_col = '12' %}
         {% assign card_image = post.teaser | default: post.image %}
@@ -81,6 +111,15 @@ refactor: true
   {% endfor %}
 </div>
 
-{% if paginator.total_pages > 1 %}
+{% if page.authorship_filter %}
+  <p id="publication-filter-empty" class="text-muted px-xl-1" hidden>No publications in this group.</p>
+  <p id="publication-filter-status" class="visually-hidden" role="status"></p>
+  <nav id="publication-page-controls" class="publication-page-controls" aria-label="Publication pages" hidden>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-step="-1">Previous</button>
+    <span data-page-info></span>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-step="1">Next</button>
+  </nav>
+  <script type="module" src="{{ '/assets/js/components/publication-filter.js' | relative_url }}"></script>
+{% elsif paginator.total_pages > 1 %}
   {% include post-paginator.html %}
 {% endif %}

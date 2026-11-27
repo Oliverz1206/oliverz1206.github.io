@@ -1,9 +1,105 @@
+@use 'abstracts/breakpoints' as bp;
+
 #post-list .showcase-image-contain .preview-img {
   background: var(--card-bg);
 
   img {
     object-fit: contain;
   }
+}
+
+.publications-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-bottom: 1rem;
+
+  h1.dynamic-title { margin: 0; }
+
+  @include bp.lt(bp.get(lg)) {
+    justify-content: center;
+    padding-top: .5rem;
+  }
+}
+
+.publication-filter {
+  --filter-padding: .2rem;
+
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+  padding: var(--filter-padding);
+  border: 1px solid var(--btn-border-color);
+  border-radius: 999px;
+  background: var(--bs-secondary-bg);
+
+  &:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: var(--filter-padding) auto var(--filter-padding) var(--filter-padding);
+    width: calc(50% - var(--filter-padding));
+    border-radius: 999px;
+    background: var(--button-bg);
+    box-shadow: 0 1px 3px var(--menu-shadow-color);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform .18s ease;
+    }
+  }
+
+  &[data-selection='other']::before { transform: translateX(100%); }
+
+  label {
+    display: grid;
+    place-items: center;
+    min-height: 2rem;
+    padding: .25rem .6rem;
+    border-radius: 999px;
+    color: var(--text-color);
+    font-size: .875rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+
+    @media (max-width: 575.98px) {
+      min-height: 2.75rem;
+    }
+  }
+
+  input:checked + label { color: var(--heading-color); }
+
+  input:focus-visible + label {
+    outline: 2px solid var(--link-color);
+    outline-offset: 1px;
+  }
+}
+
+.publication-filter .visually-hidden,
+#publication-filter-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#post-list [data-author-role][hidden] { display: none; }
+
+.publication-page-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: 1.5rem;
 }
 
 /* ===========================================

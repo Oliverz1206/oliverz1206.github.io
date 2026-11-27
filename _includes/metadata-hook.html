@@ -1,3 +1,11 @@
+{% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
+  <script>
+    if (localStorage.getItem('sidebar-fancy') === 'true' && !document.documentElement.hasAttribute('data-theme-persisted')) {
+      document.documentElement.setAttribute('data-sidebar-fancy', '');
+    }
+  </script>
+{% endunless %}
+
 {% case page.layout %}
   {% when 'lists' %}
     <script defer src="{{ '/assets/js/components/lists.js' | relative_url }}"></script>

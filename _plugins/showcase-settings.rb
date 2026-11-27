@@ -208,7 +208,7 @@ module Jekyll
           page.data['title']     = title
           page.data['permalink'] = target_dir
           page.data['pagination'] = {
-            'enabled'      => true,
+            'enabled'      => !page.data['authorship_filter'],
             'collection'   => 'posts',
             'category'     => title,         # 以页面标题作为分类筛选（可根据主题逻辑调整）
             'per_page'     => per_page,
