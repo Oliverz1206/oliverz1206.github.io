@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="736" viewBox="0 0 720 736" role="img" aria-labelledby="title description">
+  <title id="title">LSTM architecture and tensor shapes</title>
+  <desc id="description">An input batch of B by 12 by 2 passes through three LSTM layers, each producing B by 12 by 256. Selecting the final timestep gives B by 256. Three linear layers produce B by 500, B by 500, and B by 5, with ReLU after the final linear layer. B is the batch size.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#55708b"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="718" height="734" rx="22" fill="#fff" stroke="#d9e4ec" stroke-width="2"/>
+  <g stroke-width="2">
+    <rect x="36" y="64" width="648" height="58" rx="12" fill="#f1f5f9" stroke="#cbd8e3"/>
+    <rect x="36" y="144" width="648" height="58" rx="12" fill="#dceefa" stroke="#93b8d6"/>
+    <rect x="36" y="224" width="648" height="58" rx="12" fill="#dceefa" stroke="#93b8d6"/>
+    <rect x="36" y="304" width="648" height="58" rx="12" fill="#dceefa" stroke="#93b8d6"/>
+    <rect x="36" y="384" width="648" height="58" rx="12" fill="#fff7e7" stroke="#d8b96f"/>
+    <rect x="36" y="464" width="648" height="58" rx="12" fill="#f1f5f9" stroke="#cbd8e3"/>
+    <rect x="36" y="544" width="648" height="58" rx="12" fill="#f1f5f9" stroke="#cbd8e3"/>
+    <rect x="36" y="624" width="648" height="58" rx="12" fill="#e6edf5" stroke="#acbfd2"/>
+  </g>
+
+  <g fill="none" stroke="#55708b" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M360 123v17"/>
+    <path d="M360 203v17"/>
+    <path d="M360 283v17"/>
+    <path d="M360 363v17"/>
+    <path d="M360 443v17"/>
+    <path d="M360 523v17"/>
+    <path d="M360 603v17"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172f47">
+    <g font-size="22" font-weight="700" fill="#455d73">
+      <text x="56" y="44">Model stage</text>
+      <text x="664" y="44" text-anchor="end">Tensor shape</text>
+    </g>
+    <g font-size="26" font-weight="700" dominant-baseline="central">
+      <text x="56" y="93">Input window (CO₂ + PIR)</text>
+      <text x="56" y="173">LSTM layer 1</text>
+      <text x="56" y="253">LSTM layer 2</text>
+      <text x="56" y="333">LSTM layer 3</text>
+      <text x="56" y="413">Select last timestep</text>
+      <text x="56" y="493">Linear layer 1</text>
+      <text x="56" y="573">Linear layer 2</text>
+      <text x="56" y="653">Linear layer 3 + ReLU</text>
+    </g>
+    <text x="360" y="713" text-anchor="middle" font-size="22" fill="#455d73">B = batch size</text>
+  </g>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#172f47" text-anchor="end" dominant-baseline="central">
+    <text x="664" y="93">B × 12 × 2</text>
+    <text x="664" y="173">B × 12 × 256</text>
+    <text x="664" y="253">B × 12 × 256</text>
+    <text x="664" y="333">B × 12 × 256</text>
+    <text x="664" y="413">B × 256</text>
+    <text x="664" y="493">B × 500</text>
+    <text x="664" y="573">B × 500</text>
+    <text x="664" y="653">B × 5</text>
+  </g>
+</svg>

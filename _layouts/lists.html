@@ -47,24 +47,23 @@ layout: page
     {% assign group_index = group_index | plus: 1 %}
 
     <div class="card categories mb-3" data-level="l1">
-      <!-- 行级触发器：用 data-collapse（由 JS 调用 Bootstrap API 切换） -->
-      <div class="card-header d-flex align-items-center justify-content-between l1-row"
-           role="button" tabindex="0"
-           data-collapse="#{{ l1_collapse_id }}"
-           aria-controls="{{ l1_collapse_id }}"
-           aria-expanded="true">
+      <div class="card-header d-flex align-items-center justify-content-between list-row l1-row">
         <div class="d-flex align-items-center">
-          <i class="far fa-folder l1-folder-icon me-3"></i>
-          <!-- 文字链接：正常跳转；JS 会 stopPropagation，避免触发行折叠 -->
+          <i class="far fa-folder l1-folder-icon me-3" aria-hidden="true"></i>
+          <i class="far fa-folder-open l1-folder-icon me-3" aria-hidden="true"></i>
           <a href="{{ _l1_url | relative_url }}"
-             class="l1-link text-decoration-none me-2"
-             data-no-collapse>{{ l1 }}</a>
+             class="l1-link text-decoration-none me-2">{{ l1 }}</a>
           <span class="text-muted small">
             {% if l2_all.size > 0 %}{{ l2_all.size }} categories,{% endif %}
             {{ sub_posts.size }} post{% if sub_posts.size > 1 %}s{% endif %}
           </span>
         </div>
-        <i class="fas fa-angle-right fa-fw l1-chevron"></i>
+        <button type="button" class="btn btn-link text-reset p-0 border-0 list-toggle"
+                data-bs-toggle="collapse" data-bs-target="#{{ l1_collapse_id }}"
+                aria-controls="{{ l1_collapse_id }}" aria-expanded="true"
+                aria-label="Toggle {{ l1 | escape }}">
+          <i class="fas fa-angle-right fa-fw list-chevron" aria-hidden="true"></i>
+        </button>
       </div>
 
       <!-- L1 面板默认展开 -->
@@ -76,7 +75,7 @@ layout: page
           {% for post in direct_posts %}
             <li class="list-group-item">
               <i class="far fa-file fa-fw"></i>
-              <a href="{{ post.url | relative_url }}" class="mx-2" data-no-collapse>{{ post.title }}</a>
+              <a href="{{ post.url | relative_url }}" class="mx-2">{{ post.title }}</a>
             </li>
           {% endfor %}
 
@@ -88,17 +87,17 @@ layout: page
             {% assign group_index = group_index | plus: 1 %}
 
             <li class="list-group-item">
-              <!-- L2 默认收起：初始加 .collapsed（用于箭头方向） -->
-              <div class="d-flex align-items-center w-100 l2-row collapsed"
-                   role="button" tabindex="0"
-                   data-collapse="#{{ l2_collapse_id }}"
-                   aria-controls="{{ l2_collapse_id }}"
-                   aria-expanded="false">
-                <i class="fas fa-chevron-right fa-fw l2-chevron me-2"></i>
-                <i class="far fa-folder l2-folder-icon me-3"></i>
+              <div class="d-flex align-items-center w-100 list-row l2-row">
+                <button type="button" class="btn btn-link text-reset p-0 border-0 list-toggle collapsed"
+                        data-bs-toggle="collapse" data-bs-target="#{{ l2_collapse_id }}"
+                        aria-controls="{{ l2_collapse_id }}" aria-expanded="false"
+                        aria-label="Toggle {{ l2 | escape }}">
+                  <i class="fas fa-chevron-right fa-fw list-chevron l2-chevron me-2" aria-hidden="true"></i>
+                </button>
+                <i class="far fa-folder l2-folder-icon me-3" aria-hidden="true"></i>
+                <i class="far fa-folder-open l2-folder-icon me-3" aria-hidden="true"></i>
                 <a href="{{ _l2_url | relative_url }}"
-                   class="l2-link text-decoration-none mx-1"
-                   data-no-collapse>{{ l2 }}</a>
+                   class="l2-link text-decoration-none mx-1">{{ l2 }}</a>
                 <span class="text-muted small ms-auto">
                   {{ posts_l2.size }} post{% if posts_l2.size > 1 %}s{% endif %}
                 </span>
@@ -108,7 +107,7 @@ layout: page
                 {% for post in posts_l2 %}
                   <li class="list-group-item">
                     <i class="far fa-file fa-fw"></i>
-                    <a href="{{ post.url | relative_url }}" class="mx-2" data-no-collapse>{{ post.title }}</a>
+                    <a href="{{ post.url | relative_url }}" class="mx-2">{{ post.title }}</a>
                   </li>
                 {% endfor %}
               </ul>

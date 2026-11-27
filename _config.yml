@@ -138,6 +138,7 @@ comments:
     reactions_enabled: # optional, default to the value of `1`
 
 # Self-hosted static assets, optional › https://github.com/cotes2020/chirpy-static-assets
+# To self-host, initialize the assets/lib submodule and remove it from exclude below.
 assets:
   self_host:
     enabled: # boolean, keep empty means false
@@ -217,9 +218,12 @@ compress_html:
 exclude:
   - "*.gem"
   - "*.gemspec"
+  - assets/lib
   - docs
+  - script
   - tools
   - README.md
+  - TECH.md
   - LICENSE
   - purgecss.js
   - "*.config.js"

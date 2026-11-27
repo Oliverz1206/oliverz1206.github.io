@@ -2,6 +2,6 @@
 layout: showcase
 title: Publications
 icon: fas fa-bookmark
-order: 3
+order: 2
 refactor: true
 ---

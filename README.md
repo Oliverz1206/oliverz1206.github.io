@@ -52,7 +52,7 @@ For a more detailed, file-by-file explanation see `TECH.md`.
 ## Technology stack
 
 - **Static site generator**: Jekyll
-- **Theme**: `jekyll-theme-chirpy` (`~> 7.3`, configured in `Gemfile`)
+- **Theme**: `jekyll-theme-chirpy` (`~> 7.6.0`, configured in `Gemfile`)
 - **Language / runtime**: Ruby `3.4.8` (see `.ruby-version`)
 - **Custom plugins** (in `_plugins/`):
   - `showcase-settings.rb`: integrates the Projects / Publications tabs with `jekyll-paginate-v2`.
@@ -143,17 +143,19 @@ categories: [Projects]
 tags: [tag1, tag2]
 description: Short one-line description for the card.
 image:
-  path: /assets/img/projects/awesome/cover.jpg
+  path: /assets/projects/awesome/img/cover.jpg
 ---
 
 Write the project details here.
 ```
 
 The project will automatically appear in the Projects tab, ordered by pin status and date.
+Store each project's images and videos under `assets/projects/<name>/img/` and `assets/projects/<name>/video/`.
 
 - **Add a new publication**
   - Create a new post in `_posts/publications/` with `categories: [Publications]`.
   - Use similar front matter as projects, tailored for papers or articles.
+  - Store its media under `assets/publications/<name>/img/` or `assets/publications/<name>/video/`.
 
 - **Write a new blog post**
   - Create a file in `_posts/blogs/` with `categories: [Blogs]`.
@@ -167,6 +169,7 @@ categories: [Notes, "Computer Engineering", "CPU"]
 ```
 
   - The **hierarchical indexes** plugin and `lists` / `list` layouts will place the note under `/notes/<area>/<topic>/` and in the Notes tab tree view.
+  - Store notes images under `assets/notes/<topic>/img/`.
 
 - **Tune what appears at the bottom of posts**
   - The `post_tail_format` block in `_config.yml` controls whether each top-level category shows:

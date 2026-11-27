@@ -2,7 +2,7 @@
 layout: showcase
 title: Projects
 icon: fas fa-briefcase
-order: 2
+order: 3
 refactor: true
 ---
 

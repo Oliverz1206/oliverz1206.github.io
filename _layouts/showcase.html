@@ -19,22 +19,22 @@ refactor: true
   {% for post in paginator.posts %}
     <article class="card-wrapper card">
       <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
-        {% comment %} Card body col: 7 when post has image (image col 5), else 12 {% endcomment %}
         {% assign card_body_col = '12' %}
-        {% if post.image %}
-          {% assign src = post.image.path | default: post.image %}
+        {% assign card_image = post.teaser | default: post.image %}
+        {% if card_image %}
+          {% assign src = card_image.path | default: card_image %}
           {% capture src %}{% include media-url.html src=src subpath=post.media_subpath %}{% endcapture %}
 
-          {% assign alt = post.image.alt | xml_escape | default: 'Preview Image' %}
+          {% assign alt = card_image.alt | xml_escape | default: 'Preview Image' %}
 
           {% assign lqip = null %}
 
-          {% if post.image.lqip %}
-            {% capture lqip_url %}{% include media-url.html src=post.image.lqip subpath=post.media_subpath %}{% endcapture %}
+          {% if card_image.lqip %}
+            {% capture lqip_url %}{% include media-url.html src=card_image.lqip subpath=post.media_subpath %}{% endcapture %}
             {% assign lqip = 'lqip="' | append: lqip_url | append: '"' %}
           {% endif %}
 
-          <div class="col-md-5">
+          <div class="col-md-5{% if card_image.card_fit == 'contain' %} showcase-image-contain{% endif %}">
             <img src="{{ src }}" alt="{{ alt }}" {{ lqip }}>
           </div>
 

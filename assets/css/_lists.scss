@@ -1,17 +1,12 @@
 /* ===========================================
                  Lists 页面样式
    =========================================== */
-/* 一级/二级行的箭头添加旋转过渡，折叠/展开更顺滑 */
-[data-lists] .l1-row .l1-chevron,
-[data-lists] .l2-row .l2-chevron { transition: transform .3s ease; }
+/* Bootstrap 更新按钮的 collapsed 类，箭头和文件夹图标随之切换。 */
+[data-lists] .list-chevron { transition: transform .3s ease; }
+[data-lists] .list-toggle:not(.collapsed) .list-chevron { transform: rotate(90deg); }
 
-/* 展开时一级箭头朝下；收起时向右。 */
-[data-lists] .l1-row:not(.collapsed) .l1-chevron { transform: rotate(90deg); } 
-[data-lists] .l1-row.collapsed       .l1-chevron { transform: rotate(0deg);  }
-
-/* 展开时二级箭头朝下；收起时向右。 */
-[data-lists] .l2-row:not(.collapsed) .l2-chevron { transform: rotate(90deg); }
-[data-lists] .l2-row.collapsed       .l2-chevron { transform: rotate(0deg);  }
+[data-lists] .list-row:has(.list-toggle.collapsed) .fa-folder-open,
+[data-lists] .list-row:has(.list-toggle:not(.collapsed)) .fa-folder { display: none; }
 
 /* 二级箭头图标大小 */
 [data-lists] .l2-row .l2-chevron { font-size: 0.75rem; line-height: 1; }

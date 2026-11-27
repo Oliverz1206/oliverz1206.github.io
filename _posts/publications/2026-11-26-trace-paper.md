@@ -8,6 +8,10 @@ math: true
 authors: [yunfan_zhang, yanze_zhou, yangbo_wei, min_gao, junzhuo_zhou, ting_jung_lin, lei_he]
 description: >-
   TRACE combines Bayesian optimization with an LLM that uses simulation diagnostics to guide analog circuit sizing.
+teaser:
+  path: /assets/publications/trace/img/llm-sizing-teaser.webp
+  alt: An illustrative sizing trajectory shows BO samples as circles and LLM probes as stars. TRACE explores a new region and reaches the specification target. An OTA schematic with 15 sizing variables appears alongside the plot.
+  card_fit: contain
 ---
 
 [Download the full paper (PDF)]({{ '/assets/files/TRACE.pdf' | relative_url }}){: download="TRACE.pdf" } [Download BibTeX]({{ '/assets/files/TRACE.bib' | relative_url }}){: .ms-3 download="TRACE.bib" }
@@ -21,7 +25,7 @@ An analog circuit sizing task must reconcile competing specifications across tes
 Analog circuit sizing selects device parameters for a fixed topology so that a design meets every specification across testbenches and process, voltage, and temperature (PVT) corners. Each candidate is evaluated by circuit simulation. Bayesian optimization (BO) reuses these costly evaluations to guide further sampling (Lyu et al., 2018; Touloupas et al., 2021). A parameter bound that is too tight, a trade-off between specifications, and an error in the task definition can all flatten the aggregate loss curve, while calling for different responses. A designer can distinguish these cases using device roles and the simulation record. An LLM agent can reason over the same context.
 
 <figure id="figure-1" class="my-4">
-  <img src="/assets/img/publications/trace/concept.png" width="2000" height="805" alt="Illustrative loss curves show a BO plateau and a TRACE episode that finds a new region and reaches all specifications.">
+  <img src="/assets/publications/trace/img/concept.png" width="2000" height="805" alt="Illustrative loss curves show a BO plateau and a TRACE episode that finds a new region and reaches all specifications.">
   <figcaption class="text-muted text-center small mt-2"><strong>Figure 1.</strong> A stalled loss curve can have several circuit-level causes. TRACE reads simulation evidence and chooses when and how to intervene while BO samples from the shared history. The curves are illustrative.</figcaption>
 </figure>
 
@@ -69,7 +73,7 @@ TRACE runs the LLM decision loop alongside BO. The two loops advance at differen
 If $$\mathcal{H}_{\tau(t)}$$ denotes the history committed when decision $$t$$ begins, the decision state $$s_t$$ consists of the six views computed from $$\mathcal{H}_{\tau(t)}$$. The LLM uses that state and the circuit context as inputs to choose one of four operations $$a_t$$ and its arguments.
 
 <figure id="figure-2" class="my-4">
-  <img src="/assets/img/publications/trace/workflow.png" width="2400" height="953" alt="TRACE initializes the task, summarizes shared simulation history into six views, selects one of four operations, and verifies the final design.">
+  <img src="/assets/publications/trace/img/workflow.png" width="2400" height="953" alt="TRACE initializes the task, summarizes shared simulation history into six views, selects one of four operations, and verifies the final design.">
   <figcaption class="text-muted text-center small mt-2"><strong>Figure 2.</strong> TRACE composes the sizing workflow in a decision loop that runs alongside BO. The LLM reads six diagnostic views, selects an operation, and supplies its circuit-specific arguments.</figcaption>
 </figure>
 
@@ -141,7 +145,7 @@ We evaluate an operational transconductance amplifier (OTA), comparator (COMP), 
 {: .w-100 }
 
 <figure id="figure-5" class="my-4">
-  <img src="/assets/img/publications/trace/circuit-topologies.png" width="1755" height="1128" alt="Transistor-level schematics for the LDO, comparator, bandgap reference, and operational transconductance amplifier.">
+  <img src="/assets/publications/trace/img/circuit-topologies.png" width="1755" height="1128" alt="Transistor-level schematics for the LDO, comparator, bandgap reference, and operational transconductance amplifier.">
   <figcaption class="text-muted text-center small mt-2"><strong>Figure 5 (paper appendix).</strong> Top row, LDO and comparator. Bottom row, bandgap reference and OTA.</figcaption>
 </figure>
 
@@ -171,7 +175,7 @@ Initial design + BO costs less than the BO baselines across all circuits, and on
 On LDO, Explore only is the stronger single-action variant. On BGR, Refine only is stronger. Compared with those variants, full TRACE uses 9.8% and 15.3% fewer simulations, respectively, and takes 12.6% and 8.8% less wall time. These results may reflect different bottlenecks across the two circuits. Explore's five-point batches can also improve previously visited regions, so the experiment jointly measures the effects of search breadth and batch size.
 
 <figure id="figure-3" class="my-4">
-  <img src="/assets/img/publications/trace/bgr-episodes.png" width="2000" height="1050" alt="Two BGR episodes plot the gap to the 70 dB PSRR target by candidate index, with TRACE interventions and dashed TuRBO trajectories.">
+  <img src="/assets/publications/trace/img/bgr-episodes.png" width="2000" height="1050" alt="Two BGR episodes plot the gap to the 70 dB PSRR target by candidate index, with TRACE interventions and dashed TuRBO trajectories.">
   <figcaption class="text-muted text-center small mt-2"><strong>Figure 3.</strong> Two BGR episodes track the gap to 70 dB PSRR at 1 kHz in the SS125 corner. Red steps show the best observed gap. Blue arrows connect parents to proposals, and dashed curves show TuRBO. Zero indicates that this individual target was met.</figcaption>
 </figure>
 
@@ -184,7 +188,7 @@ On LDO and BGR, we compare **Full views**, which provides all six diagnostic vie
 Inference time sums LLM request latency for choosing an action and supplying its arguments. It excludes the time spent executing retrievals, running simulations, and waiting for the optimizer. Record queries count retrieved entries from simulation history or stored records. Episode wall time includes reasoning, simulation, and waiting. In the raw-records condition, the agent can retrieve observations as needed throughout the episode.
 
 <figure id="figure-4" class="my-4">
-  <img src="/assets/img/publications/trace/diagnostic-overhead.png" width="2000" height="502" alt="Three charts compare time per decision, record queries per decision, and total episode time with raw records and full diagnostic views on LDO and BGR.">
+  <img src="/assets/publications/trace/img/diagnostic-overhead.png" width="2000" height="502" alt="Three charts compare time per decision, record queries per decision, and total episode time with raw records and full diagnostic views on LDO and BGR.">
   <figcaption class="text-muted text-center small mt-2"><strong>Figure 4.</strong> Decision and episode costs with raw records or full diagnostic views. Per-decision standard deviations pool decisions across three runs per condition. Episode error bars show the standard deviation across runs.</figcaption>
 </figure>
 

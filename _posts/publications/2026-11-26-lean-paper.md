@@ -28,7 +28,7 @@ Analog sizing tunes device sizes and biases until a circuit meets its specificat
 Designers stage verification by checking necessary conditions first. They may check the operating point and stability at the nominal corner before running corner sweeps and long transients. A design that fails a necessary condition can be rejected without the remaining simulations. An optimizer, however, typically expects a complete objective. Stopping a trial at its first failing gate reveals a *partial observation*: the losses of the gates it reached.
 
 <figure id="figure-1" class="my-4">
-  <img src="/assets/img/publications/lean/early-exit.png" width="1420" height="876" alt="Three candidate designs are evaluated in full, stopped with penalty filling, or stopped and assigned to LEAN bands according to how far they pass the gates.">
+  <img src="/assets/publications/lean/img/early-exit.png" width="1420" height="876" alt="Three candidate designs are evaluated in full, stopped with penalty filling, or stopped and assigned to LEAN bands according to how far they pass the gates.">
   <figcaption class="text-muted text-center small mt-2"><strong>Figure 1.</strong> Full evaluation, skip-on-fail with penalties, and LEAN on three candidates. A cross marks the first failed check. LEAN stops at that check and reports a banded objective to the optimizer.</figcaption>
 </figure>
 
@@ -45,7 +45,7 @@ PPAAS is the closest prior design in its use of bands, with separate rewards for
 A design passes final verification when every specification holds at every required testbench and PVT corner. Gates can order checks by analysis (DC operating point, AC, then transient), by operating condition (nominal or dominant corners first), by circuit hierarchy (sub-blocks before the full circuit), or by dependency (oscillation or lock before an analysis that relies on it). A failed prerequisite can prevent a later analysis from converging. Staging treats that failure as a measured gate loss and skips the dependent simulation.
 
 <figure id="figure-2" class="my-4">
-  <img src="/assets/img/publications/lean/banded-lift.png" width="2130" height="483" alt="An illustrative LDO simulation matrix, a staged evaluation loop around an unmodified optimizer, and four bands for candidates that fail at different gates.">
+  <img src="/assets/publications/lean/img/banded-lift.png" width="2130" height="483" alt="An illustrative LDO simulation matrix, a staged evaluation loop around an unmodified optimizer, and four bands for candidates that fail at different gates.">
   <figcaption class="text-muted text-center small mt-2"><strong>Figure 2.</strong> An LDO-like example orders simulations by analysis and corner. The trial stops at its first failed gate, and the optimizer observes a lifted vector. Lower bands correspond to passing more gates.</figcaption>
 </figure>
 
@@ -216,7 +216,7 @@ Latin-hypercube random search proposes the same LDO designs under both policies 
 ### Comparing PPAAS and VLM-CAD Skip Rules
 
 <figure id="figure-3" class="my-4">
-  <img src="/assets/img/publications/lean/sizing-results.png" width="2283" height="657" alt="Across five circuits, curves show the share of runs reaching feasibility versus simulator-hours for LEAN, full evaluation, and two adapted skip rules.">
+  <img src="/assets/publications/lean/img/sizing-results.png" width="2283" height="657" alt="Across five circuits, curves show the share of runs reaching feasibility versus simulator-hours for LEAN, full evaluation, and two adapted skip rules.">
   <figcaption class="text-muted text-center small mt-2"><strong>Figure 3.</strong> Fraction of TabPFN-BO and tSS-BO runs that meet every specification. Original skip rules are shown as solid curves, and their encodings inside LEAN’s gates as dashed curves. Shading gives pointwise 80% Wilson confidence intervals.</figcaption>
 </figure>
 

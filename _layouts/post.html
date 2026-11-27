@@ -16,7 +16,7 @@ script_includes:
 {%- assign __sub = '' -%}
 {%- if __parts.size > 1 -%}{%- assign __sub = __parts[1] | strip -%}{%- endif -%}
 
-<article class="px-1" data-toc="{{ enable_toc }}">
+<article class="px-1{% if page.compact_figures %} compact-figures{% endif %}" data-toc="{{ enable_toc }}">
   <header>
     <h1 data-toc-skip>{{ __main }}</h1>
     {% if __sub != '' %}

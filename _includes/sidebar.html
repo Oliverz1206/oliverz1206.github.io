@@ -43,12 +43,13 @@
         {%- comment -%}
         命中条件：
           1) 完全相等（/projects/ == /projects/）
-          2) 前缀包含（/projects/page2/ 也高亮 /projects/）
+          2) 路径前缀匹配（/projects/page2/ 也高亮 /projects/）
         {%- endcomment -%}
         {% assign is_active = false %}
+        {% assign cur_prefix = cur | slice: 0, href.size %}
         {% if cur == href %}
           {% assign is_active = true %}
-        {% elsif href != '/' and cur contains href %}
+        {% elsif href != '/' and cur_prefix == href %}
           {% assign is_active = true %}
         {% endif %}
 
@@ -65,17 +66,43 @@
   </nav>
 
   <div class="sidebar-bottom d-flex flex-wrap  align-items-center w-100">
-    {% unless site.theme_mode %}
-      <button type="button" class="btn btn-link nav-link" aria-label="Switch Mode" id="mode-toggle">
-        <i class="fas fa-adjust"></i>
-      </button>
+    {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
+      {% assign theme_modes = 'light,dark,system' | split: ',' %}
+      {% assign theme_icons = 'fa-regular fa-sun,fa-regular fa-moon,fa-solid fa-display' | split: ',' %}
+
+      <div class="btn-group dropup">
+        <button
+          type="button"
+          class="btn btn-link nav-link"
+          aria-label="Switch Mode"
+          aria-expanded="false"
+          aria-controls="sidebar-theme-menu"
+          id="mode-toggle"
+          data-bs-toggle="dropdown"
+        >
+          {% for mode in theme_modes %}
+            <i class="{{ theme_icons[forloop.index0] }}" data-theme-mode="{{ mode }}" aria-hidden="true"></i>
+          {% endfor %}
+        </button>
+        <ul id="sidebar-theme-menu" class="dropdown-menu rounded-3 mb-1 p-1">
+          {% for mode in theme_modes %}
+            <li>
+              <button class="dropdown-item d-flex align-items-center" type="button" data-theme-mode="{{ mode }}">
+                <i class="{{ theme_icons[forloop.index0] }}" aria-hidden="true"></i>
+                {{ site.data.locales[include.lang].theme[mode] }}
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <script type="module" src="{{ '/assets/js/components/theme-menu.js' | relative_url }}"></script>
 
       {% if site.data.contact.size > 0 %}
         <span class="icon-border"></span>
       {% endif %}
     {% endunless %}
 
-    <div class="contact-links d-flex flex-wrap justify-content-center">
+    <div class="contact-links">
       {% for entry in site.data.contact %}
         {% case entry.type %}
           {% when 'github', 'twitter' %}
@@ -85,7 +112,7 @@
           {% when 'email' %}
             {% assign email = site.social.email | split: '@' %}
             {%- capture url -%}
-              javascript:location.href = 'mailto:' + ['{{ email[0] }}','{{ email[1] }}'].join('@')
+              javascript:void(location.href = 'mailto:' + ['{{ email[0] }}','{{ email[1] }}'].join('@'))
             {%- endcapture -%}
           {% when 'rss' %}
             {% assign url = '/feed.xml' | relative_url %}

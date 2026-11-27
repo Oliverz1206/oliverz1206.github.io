@@ -10,3 +10,16 @@
   margin-top: 0.25rem;                /* 顶部间距，避免贴近标题 */
   margin-bottom: 0.85rem;             /* 底部间距，避免贴近Metadata */
 }
+
+@media (min-width: 992px) {
+  .compact-figures .post-meta .preview-img,
+  .compact-figures .content > figure {
+    width: min(75%, 35rem);
+    margin-inline: auto;
+  }
+
+  .compact-figures .post-meta .preview-img {
+    display: flex;
+    height: auto;
+  }
+}

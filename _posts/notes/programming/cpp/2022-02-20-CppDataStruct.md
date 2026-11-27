@@ -17,11 +17,11 @@ math: true
 
 如下图，链表的每一个元素都是由一个自身的数据内容和（至少）一个指针构成的。这个指针至关重要，它承载着下一个（或上一个）元素的地址信息。这就好比自己家里有一个同学家的地址一样，只要依据这个地址，就可以找到同学家（下一个元素）的位置。这样子，一个“链”表就形成了。
 
-![A single unit](assets/img/notes/cpp/linklist-unit.png)
+![A single unit](/assets/notes/cpp/img/linklist-unit.png)
 
 当然，总得有个头啊。因此在这个链表得第一个人而言，要有一个指针专门指向第一个元素。对于新加进链表得最后一个元素而言，它是最后一个，没有下一个元素得地址，因此一般先指向自己（自己的指针指向自己）或者是一个空指针。
 
-![Link List](assets/img/notes/cpp/linklist.png)
+![Link List](/assets/notes/cpp/img/linklist.png)
 
 当然，很明显的可以看到，如果我要找到链表中的某一个元素，必须从头开始找，就跟藏宝图一样，找到一个新的宝藏和藏宝图，继续按新的藏宝图寻找下一个...
 
@@ -84,7 +84,7 @@ class NumberList
 
 对于在链表尾部添加一个节点，原理不难理解，例如下图12.6要放到7.9后面。先设置一个nodePtr，指针从head给出，一个个向下索引至末尾节点（即所引到空指针），这时候nodePtr便指向7.9了，这时候只需要将7.9的指针指向12.6，即可完成添加节点
 
-![Append](assets/img/notes/cpp/linklist-append.png)
+![Append](/assets/notes/cpp/img/linklist-append.png)
 
 代码实现：
 ```javascript
@@ -117,7 +117,7 @@ void NumberList::appendNode(double num)
 
 插入的方法很容易理解，例如10.5要插入到7.9和12.6中间，只需要将7.9的指针指向10.5，然后将10.5的指针指向12.6即可完成插入。
 
-![Insert](assets/img/notes/cpp/linklist-insert.png)
+![Insert](/assets/notes/cpp/img/linklist-insert.png)
 
 这是链表的优势所在，代码实现可以这么写：
 
@@ -167,7 +167,7 @@ void NumberList::insertNode(double pos, double num) {
 
 删除一个元素的方法也很简单，只需要将前一个节点的指针指向当前指针指向的节点，即可删除当前的节点。例如要将7.9从中间删除，只需要把2.5的指针指向12.6即可，这样7.9的地址就被丢失了，因此索引不到它。
 
-![Delete](assets/img/notes/cpp/linklist-delete.png)
+![Delete](/assets/notes/cpp/img/linklist-delete.png)
 
 代码实现：
 
@@ -290,13 +290,13 @@ Total number in the list: 3
 
 双向链表，顾名思义，是一个节点同时包含前一个节点和后一个节点的地址信息。这样索引的时候既可以往前索引，也可以往后索引。
 
-![Double Linked List](assets/img/notes/cpp/linklist-double.png)
+![Double Linked List](/assets/notes/cpp/img/linklist-double.png)
 
 ### 1.4.3 循环链表（circularly linked list）
 
 循环链表是节点之间形成闭环，每个节点指向下一个，形成一个闭环。
 
-![Circularly linked list](assets/img/notes/cpp/linklist-circularly.png)
+![Circularly linked list](/assets/notes/cpp/img/linklist-circularly.png)
 
 ## 1.5 STL List库
 

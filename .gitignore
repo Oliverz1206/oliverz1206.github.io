@@ -3,7 +3,6 @@
 vendor
 !assets/vendor/
 !assets/vendor/**
-Gemfile.lock
 
 # Jekyll cache
 .jekyll-cache

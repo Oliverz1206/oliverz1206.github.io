@@ -1,3 +1,11 @@
+#post-list .showcase-image-contain .preview-img {
+  background: var(--card-bg);
+
+  img {
+    object-fit: contain;
+  }
+}
+
 /* ===========================================
            Showcase-paginator 页面样式
    =========================================== */

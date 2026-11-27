@@ -14,7 +14,7 @@ This document explains how the repository is structured, how the main pieces of 
     - Build & markdown: `kramdown`, `sass`, `compress_html`, `exclude`.
     - Plugins & behavior: `plugins`, `jekyll-archives`, `hierarchical_topics`, `slugify`, `pagination`, `showcase`, `autopages`, `post_tail_format`.
   - **`Gemfile`** / **`.ruby-version`**:
-    - Pin Ruby to `3.4.8` and the theme to `jekyll-theme-chirpy ~> 7.3`.
+    - Pin Ruby to `3.4.8` and lock the theme to the `jekyll-theme-chirpy ~> 7.6.0` release series.
     - Adds extra plugins (`jekyll-archives`, `jekyll-paginate-v2`) and runtime gems (`webrick`, `logger`, `fiddle`).
   - **`README.md`**: High-level project and usage overview.
   - **`TECH.md`**: This technical mapping.
@@ -133,7 +133,7 @@ If the navigation order or labels look wrong, **start here** and adjust `order`,
 Posts are grouped by subfolder under `_posts/`, and by their `categories` front matter.
 
 - **Projects** – `_posts/projects/`
-  - Example: `_posts/projects/2025-06-18-ProjectTest1.md`
+  - Example: `_posts/projects/2026-05-06-energy-efficient-8-bit-lfsr.md`
   - Typical front matter:
 
 ```yaml
@@ -143,7 +143,7 @@ categories: [Projects]
 tags: [test]
 description: Short description
 image:
-  path: /assets/img/projects/project1/cover.jpg
+  path: /assets/projects/project1/img/cover.jpg
 ```
 
   - Shown on the Projects tab as cards (via `showcase.html` and `showcase-settings.rb`).
@@ -236,12 +236,9 @@ If you want to change **how** a section looks (card layout vs list vs archive), 
 Only the customized includes are listed here; many others live in the theme gem.
 
 - **`related-posts.html`**
-  - Computes a similarity score between the current page and candidate posts:
-    - `TAG_SCORE` (1) for each shared tag.
-    - `CATEGORY_SCORE` (0.5) for overlapping non-top-level categories.
-  - Picks the top `TOTAL_SIZE` results (currently `3`) and renders them as cards.
-  - Pool:
-    - `site.categories[top]` where `top = page.categories[0]`, or `site.posts` if no top category.
+  - Renders up to three cards ranked by `_plugins/related-posts.rb`.
+  - Each shared tag contributes one point and each shared subcategory contributes half a point. Ties favor newer posts.
+  - Candidates come from `site.categories[page.categories[0]]`, with `site.posts` as the fallback when there is no top category.
 
 - **`post-nav.html`**
   - Previous/next post navigation at the bottom of posts.
@@ -368,7 +365,7 @@ These YAML files are a good place to centralize values that may appear in multip
 
 - **Adjust related posts / previous–next behavior**
   - Tail selection rules: `_plugins/page-classifier.rb` + `_config.yml.post_tail_format`.
-  - Related posts scoring & rendering: `_includes/related-posts.html`.
+  - Related posts scoring: `_plugins/related-posts.rb`. Card markup: `_includes/related-posts.html`.
   - Previous/next navigation markup: `_includes/post-nav.html`.
 
 - **Adjust permalinks or slug rules**

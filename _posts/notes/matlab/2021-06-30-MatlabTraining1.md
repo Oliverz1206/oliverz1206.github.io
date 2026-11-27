@@ -13,7 +13,7 @@ math: true
 ## A. MATLAB界面
 MATLAB界面可以大致分为四块：
 
-![在这里插入图片描述](/assets/img/notes/matlab/matlab-window-layout.png){: width="550"}
+![在这里插入图片描述](/assets/notes/matlab/img/matlab-window-layout.png){: width="550"}
 _Window Baisc Layout_
 
 其中：
@@ -26,11 +26,11 @@ _Window Baisc Layout_
 ### 1. 数据的导入
 MATLAB支持的文件格式可以参考[MATLAB官方文档](https://ww2.mathworks.cn/help/matlab/import_export/supported-file-formats.html)。
 
-![在这里插入图片描述](/assets/img/notes/matlab/import1.png){: width="550"}
+![在这里插入图片描述](/assets/notes/matlab/img/import1.png){: width="550"}
 
 使用图中导入数据工具可以把数据导入到工作区。例如，打开一个不同国家在不同时期的汽油价格的一张Excel表格，界面如下：
 
-![在这里插入图片描述](/assets/img/notes/matlab/import2.png){: width="550"}
+![在这里插入图片描述](/assets/notes/matlab/img/import2.png){: width="550"}
 
 其中：
 
@@ -86,7 +86,7 @@ save("ch2.mat",Germany,'-append')
 **方法二**
 在左侧选中一个mat类文件，将变量和数据直接选中拖入左下角一栏：
 
-![在这里插入图片描述](/assets/img/notes/matlab/save.png){: width="550"}
+![在这里插入图片描述](/assets/notes/matlab/img/save.png){: width="550"}
 
 ### 3. 数据的删除
 在命令行中输入：
@@ -107,7 +107,7 @@ clear 变量名        % 清除工作区内的指定数据
 
 双击工作区内的数据矩阵变量，以打开一个变量。
 
-![在这里插入图片描述](/assets/img/notes/matlab/data-processing.png){: width="550"}
+![在这里插入图片描述](/assets/notes/matlab/img/data-processing.png){: width="550"}
 
 选中其中的一列，在左上角即可新建为一个行向量。选中区域也可以获得相应的新的数据矩阵。
 
@@ -162,7 +162,7 @@ gprice_binary = gprice(:,end) % 选中最后一行
 ## C. 实时脚本（live script）
 实时脚本和脚本是命令的集合。根据MATLAB官方教学的人员解释，在2017年已经开始使用实时脚本替代原始的脚本文件。
 
-![在这里插入图片描述](/assets/img/notes/matlab/live-script.png){: width="550"}
+![在这里插入图片描述](/assets/notes/matlab/img/live-script.png){: width="550"}
 
 左侧是脚本，右侧是实时演示的结果。左侧的编辑区内通过上方的按键可以切换文本模式和代码模式。文本模式下的所有内容都不会被执行，只有在代码行中会被执行。
 
@@ -171,7 +171,7 @@ gprice_binary = gprice(:,end) % 选中最后一行
 ## D. 收藏栏
 可以将常用的代码放置在收藏夹以便以后方便调用。
 
-![在这里插入图片描述](/assets/img/notes/matlab/star.png){: width="550"}
+![在这里插入图片描述](/assets/notes/matlab/img/star.png){: width="550"}
 
 在收藏夹一栏中，可以新建收藏项，可以将带代码保存，并且可以将其置顶。
 

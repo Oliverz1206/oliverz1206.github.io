@@ -123,11 +123,15 @@
     {%- endcapture -%}
 
     {% assign _path_prefix = _img_url | remove: _src %}
+    {% assign _base_prefix = site.baseurl | default: '' | append: '/' %}
+    {% assign _src_prefix = _src | slice: 0, _base_prefix.size %}
 
     {% unless _src contains '//' %}
-      {% assign _final_src = _path_prefix | append: _src %}
-      {% assign _src_alt = 'src="' | append: _path_prefix %}
-      {% assign _left = _left | replace: 'src="', _src_alt %}
+      {% if _base_prefix == '/' or _src_prefix != _base_prefix %}
+        {% assign _final_src = _path_prefix | append: _src %}
+        {% assign _src_alt = 'src="' | append: _path_prefix %}
+        {% assign _left = _left | replace: 'src="', _src_alt %}
+      {% endif %}
     {% endunless %}
 
     {% if _lqip %}
@@ -135,8 +139,11 @@
       {% assign _wrapper_class = _wrapper_class | append: ' blur' %}
 
       {% unless _lqip contains 'data:' %}
-        {% assign _lqip_alt = 'lqip="' | append: _path_prefix %}
-        {% assign _left = _left | replace: 'lqip="', _lqip_alt %}
+        {% assign _lqip_prefix = _lqip | slice: 0, _base_prefix.size %}
+        {% if _base_prefix == '/' or _lqip_prefix != _base_prefix %}
+          {% assign _lqip_alt = 'lqip="' | append: _path_prefix %}
+          {% assign _left = _left | replace: 'lqip="', _lqip_alt %}
+        {% endif %}
       {% endunless %}
 
       <!-- add image placeholder -->
