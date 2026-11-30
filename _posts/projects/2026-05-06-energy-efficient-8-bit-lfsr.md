@@ -1,6 +1,7 @@
 ---
 title: Energy-Efficient 8-bit Fibonacci LFSR
 date: 2026-05-06 00:00:00 +0800
+slug: 8-bit-lfsr
 categories: [Projects]
 tags: [digital IC design, low-power circuits, HSPICE]
 math: true
@@ -62,7 +63,7 @@ The CRFF design consumed **15.3% less total energy** than the TGFF design. The t
 
 <figure class="my-4">
   <img src="{{ '/assets/projects/energy-efficient-8-bit-lfsr/img/baseline-waveform.png' | relative_url }}" width="1314" height="720" alt="HSPICE traces show the clock and outputs Q0 through Q7 of the baseline CRFF Fibonacci LFSR.">
-  <figcaption class="text-muted text-center small mt-2"><strong>Figure 1.</strong> Simulated clock and register outputs of the CRFF-based Fibonacci baseline. Adapted from Figure 4 of the project report.</figcaption>
+  <figcaption class="text-muted text-center small mt-2"><strong>Figure 1.</strong> Simulated clock and register outputs of the CRFF-based Fibonacci baseline.</figcaption>
 </figure>
 
 ### Reducing the feedback energy
@@ -87,7 +88,7 @@ At 0.45 V, the 0 °C run failed at every tested clock period. The 1 ns runs at 2
 
 <figure class="my-4">
   <img src="{{ '/assets/projects/energy-efficient-8-bit-lfsr/img/low-voltage-failure.png' | relative_url }}" width="1314" height="720" alt="HSPICE traces of the clock and eight register outputs at 0.45 V, 25 °C, and a 0.5 ns clock period, where the LFSR failed its sequence check.">
-  <figcaption class="text-muted text-center small mt-2"><strong>Figure 2.</strong> The LFSR fails the sequence check at 0.45 V, 25 °C, and a 0.5 ns clock period. From Figure 6 of the project report.</figcaption>
+  <figcaption class="text-muted text-center small mt-2"><strong>Figure 2.</strong> The LFSR fails the sequence check at 0.45 V, 25 °C, and a 0.5 ns clock period.</figcaption>
 </figure>
 
 ### Selecting the operating point

@@ -22,7 +22,7 @@ The input is a rolling stack of four frames, ordered oldest to newest. I start b
 
 <figure class="my-4 mx-auto text-center" style="max-width: 768px;">
   <img src="{{ '/assets/projects/flappy-bird-dqn/img/frame-stack.webp' | relative_url }}" width="768" height="464" style="max-width: 100%; height: auto;" alt="A gameplay frame shows the bird approaching green pipes. Four sampled frames beside it show the bird and pipes as white silhouettes on black.">
-  <figcaption class="text-muted small mt-2">Gameplay frames from the course recording illustrate the binary inputs. The agent stacks the four frames along the channel dimension.</figcaption>
+  <figcaption class="text-muted small mt-2">The agent stacks four successive binary gameplay frames along the channel dimension.</figcaption>
 </figure>
 
 ## Mapping visual features to actions
@@ -86,7 +86,7 @@ Mean squared error drives the selected prediction toward its target, and gradien
 
 ## Gameplay during training
 
-The early recording shows erratic flapping and frequent restarts. At the midpoint, the bird controls its height more consistently and still hits pipes. In the late clip, watch **0:09–0:14**. The bird drops toward one opening, climbs into a higher gap, then descends toward the next one. It repeats these corrections as the pipe heights change. The labels give approximate training times from my course presentation. These three clips offer a qualitative record of the runs.
+The early recording shows erratic flapping and frequent restarts. At the midpoint, the bird controls its height more consistently and still hits pipes. In the late clip, watch **0:09–0:14**. The bird drops toward one opening, climbs into a higher gap, then descends toward the next one. It repeats these corrections as the pipe heights change. The training times are approximate.
 
 <div class="row row-cols-1 row-cols-sm-3 g-3 my-3 mx-auto" style="max-width: 690px;">
   <figure class="col mb-0 text-center">

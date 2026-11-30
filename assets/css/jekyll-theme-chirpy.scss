@@ -6,6 +6,7 @@
   $sidebar-width: 276px,
   $sidebar-width-large: 316px
 );
+@use 'abstracts/breakpoints' as bp;
 
 /* ===========================================
    Import Partial Stylesheets
@@ -37,6 +38,24 @@
 /* ===========================================
         Global Settings
    =========================================== */
+@include bp.lg {
+  #topbar-wrapper {
+    $top-inset: .375rem;
+    height: variables.$topbar-height + $top-inset;
+    padding-block-start: $top-inset;
+  }
+
+  main > article > :is(.dynamic-title, .publications-heading, .resume-heading),
+  main > article > header > h1[data-toc-skip],
+  main > article > :is(#page-category, #page-tag) > h1 {
+    margin-block-start: 2rem;
+  }
+
+  main > article > :is(.publications-heading, .resume-heading) > h1 {
+    align-self: flex-start;
+  }
+}
+
 /* 开启浏览器内置的页面切换动画 让进入/离开页面更顺滑 */
 @view-transition { navigation: auto; }
 

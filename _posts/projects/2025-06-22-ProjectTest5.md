@@ -1,7 +1,7 @@
 ---
 title: 16-bit CMOS PWM Modulator
 date: 2025-06-22 10:00:00 +0800
-slug: project-5
+slug: pwm-modulator
 categories: [Projects]
 tags: [digital IC design, PWM, Cadence Virtuoso]
 math: true

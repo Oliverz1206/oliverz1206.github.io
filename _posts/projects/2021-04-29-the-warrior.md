@@ -1,6 +1,7 @@
 ---
 title: "The Warrior: A Vision-Guided Four-Wheel Robot"
 date: 2021-04-29 00:00:00 +0800
+slug: warrior-robot
 categories: [Projects]
 tags: [robotics, embedded systems, computer vision]
 description: A Raspberry Pi robot that uses the same camera to follow a track, read task signs, and coordinate its four-wheel drive, ultrasonic sensor, and onboard displays.
@@ -40,7 +41,7 @@ Before using a camera, we measured how the output of a TCRT5000 reflectance sens
 <div class="row g-3 my-3 align-items-start">
   <figure class="col-sm-6 mb-0 text-center">
     <img src="{{ '/assets/projects/the-warrior/img/reflectance-sensor-readings.webp' | relative_url }}" width="356" height="337" alt="Bench plot of TCRT5000 output voltage over black and white surfaces as sensor distance increases from 0 to 40 millimeters.">
-    <figcaption class="text-muted small mt-2">Black and white surface measurements from the team viva.</figcaption>
+    <figcaption class="text-muted small mt-2">Sensor output voltage over black tape and the white track surface.</figcaption>
   </figure>
   <figure class="col-sm-6 mb-0 text-center">
     <img src="{{ '/assets/projects/the-warrior/img/reflectance-sensor-contrast.webp' | relative_url }}" width="375" height="337" alt="The measured voltage difference is nearly four volts around 11 to 12 millimeters and falls to less than half a volt at 40 millimeters.">
@@ -82,7 +83,7 @@ I first worked on a saved **1280 × 720** clip with straight sections, curves, a
     <source src="{{ '/assets/projects/the-warrior/video/the-warrior-offline-tape-detection.mp4' | relative_url }}" type="video/mp4">
     <a href="{{ '/assets/projects/the-warrior/video/the-warrior-offline-tape-detection.mp4' | relative_url }}">Download the offline tape-detection video</a>
   </video>
-  <figcaption class="text-muted small mt-2">A 15-second clip from the OpenCV coursework. The red overlay marks the detected tape center in prerecorded footage.</figcaption>
+  <figcaption class="text-muted small mt-2">A 15-second offline vision test. The red overlay marks the detected tape center in prerecorded footage.</figcaption>
 </figure>
 
 On this clip, the two methods differed by a reported **0.59 px on average**, with a **4 px maximum** and a **0.64 px standard deviation**. These figures measure agreement between methods on a single clip. There was no manually labeled tape center for a pixel-error measurement. We carried a narrow-strip measurement into the onboard version so that a single noisy row would have less influence. The offline width and area thresholds could flag a right-angle segment once it entered the detection region. The car still needed a way to tell which direction to turn when the tape disappeared.
@@ -200,7 +201,7 @@ The alarm and music handlers exercised a different side of integration. The alar
 <div class="row g-3 my-3 align-items-start">
   <figure class="col-sm-7 mb-0 text-center">
     <img src="{{ '/assets/projects/the-warrior/img/level-shifter-scope.webp' | relative_url }}" width="800" height="480" alt="Oscilloscope capture with a 3.3-volt cyan input and a 5-volt yellow output from the level shifter.">
-    <figcaption class="text-muted small mt-2">Level-shifter bench capture, report Figure 12.</figcaption>
+    <figcaption class="text-muted small mt-2">Level-shifter bench capture.</figcaption>
   </figure>
   <figure class="col-sm-5 mb-0 text-center">
     <img src="{{ '/assets/projects/the-warrior/img/traffic-light-brightness.webp' | relative_url }}" width="404" height="300" alt="Grayscale crop of the model traffic lamp with the lit center marked in red at an intensity of 226.">
@@ -229,6 +230,4 @@ The red shortcut had the narrowest margin. Its runner-up was the blue shortcut, 
 
 ## What the integrated prototype exposed
 
-The final reflection records loose peripheral connections and an exposed audio cable that could interfere with a tire. Those are vehicle-level failure modes. A level shifter can change a voltage correctly on the bench while the assembly still loses a connection during a turn. Likewise, a sign can match after perspective correction while the moving chassis stops too far off center to capture it. The strongest evidence in our archive is the component measurements, the recorded vision experiments, and the specific task demonstrations. We did not collect the repeated run logs needed to quantify how often those pieces worked together under changing conditions.
-
-*Based on the Group 19 viva and poster, the coursework vision report and video, Lab Report 3, the session reflections, and the archived C++ sources and camera frames.*
+We observed loose peripheral connections and an exposed audio cable that could interfere with a tire. A level shifter can change a voltage correctly on the bench while the assembly still loses a connection during a turn. Likewise, a sign can match after perspective correction while the moving chassis stops too far off center to capture it. We did not collect the repeated run logs needed to quantify how often those pieces worked together under changing conditions.

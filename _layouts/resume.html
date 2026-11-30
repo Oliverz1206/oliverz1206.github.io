@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 refactor: true
 # Resume layout: 将内容分成中/英两块并渲染，顶部按钮和交互外置到 resume.js
 ---
@@ -39,55 +39,53 @@ refactor: true
 
 {%- assign default_lang = page.default_lang | default: 'en' -%}
 {%- assign remember_lang = page.remember_lang | default: false -%}
+{%- assign tab_key = page.title | downcase -%}
+{%- assign title = site.data.locales[lang].tabs[tab_key] | default: page.title -%}
 
 <article
+  class="px-1"
   data-resume
   data-default-lang="{{ default_lang }}"
   data-remember-lang="{{ remember_lang }}"
 >
-  <div class="resume-actions">
-    <button
-      id="toggle-lang"
-      class="resume-btn resume-btn--ghost"
-      type="button"
-      aria-controls="lang-en lang-cn"
-      {%- if has_en == 0 or has_cn == 0 -%}
-        style="display:none"
-      {%- endif -%}
-    >
-      <i class="fas fa-language"></i>
-      <span id="toggle-lang-text">切换为中文</span>
-    </button>
+  <header class="resume-heading">
+    <h1>{{ title }}</h1>
 
-    <a
-      id="download-btn"
-      class="resume-btn resume-btn--solid"
-      href="{{ initial_href | relative_url }}"
-      {%- if href_en -%}
-        data-href-en="{{ href_en | relative_url }}"
-      {%- endif -%}
-      {%- if href_cn -%}
-        data-href-cn="{{ href_cn | relative_url }}"
-      {%- endif -%}
-      download
-    >
-      <i class="fas fa-file-download"></i>
-      <span id="download-text">Download PDF</span>
-    </a>
-  </div>
+    <div class="resume-actions">
+      <button
+        id="toggle-lang"
+        class="resume-btn resume-btn--language"
+        type="button"
+        lang="zh-Hans"
+        aria-label="切换为中文"
+        aria-controls="lang-en lang-cn"
+        {% if has_en == 0 or has_cn == 0 %}hidden{% endif %}
+      >
+        <i class="fas fa-language" aria-hidden="true"></i>
+        <span id="toggle-lang-text">中文</span>
+      </button>
 
-  <!-- 英文正文（默认显示；若为空则隐藏） -->
-  <div
-    id="lang-en"
-    {%- if has_en == 0 -%}
-      class="is-hidden"
-    {%- endif -%}
-  >
-    {{ en_part | markdownify }}
-  </div>
+      <a
+        id="download-btn"
+        class="resume-btn resume-btn--download"
+        href="{{ initial_href | relative_url }}"
+        {% if href_en %}data-href-en="{{ href_en | relative_url }}"{% endif %}
+        {% if href_cn %}data-href-cn="{{ href_cn | relative_url }}"{% endif %}
+        download
+      >
+        <i class="fas fa-download" aria-hidden="true"></i>
+        <span id="download-text">Download PDF</span>
+      </a>
+    </div>
+  </header>
 
-  <!-- 中文正文（默认隐藏；点击按钮后显示） -->
-  <div id="lang-cn" class="is-hidden">
-    {{ cn_part | markdownify }}
+  <div class="content">
+    <div id="lang-en" lang="en" {% if has_en == 0 %}class="is-hidden"{% endif %}>
+      {{ en_part | markdownify }}
+    </div>
+
+    <div id="lang-cn" lang="zh-Hans" class="is-hidden">
+      {{ cn_part | markdownify }}
+    </div>
   </div>
 </article>

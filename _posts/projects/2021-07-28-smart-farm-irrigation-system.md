@@ -1,6 +1,7 @@
 ---
 title: Smart Farm Irrigation System
 date: 2021-07-28 00:00:00 +0800
+slug: smart-irrigation
 categories: [Projects]
 tags: [IoT, embedded systems, MQTT]
 description: A networked irrigation prototype with micro:bit sensing and relay control, a Raspberry Pi MQTT gateway, and a dashboard for manual and automatic pump operation.
@@ -77,8 +78,8 @@ Clicking **Open** sent an HTTP POST with `{"cmd": "openpump"}` to Flask. The ser
 Zhihui developed a **k-nearest-neighbor (KNN) classifier** to turn a temperature and moisture pair into a binary pump request. The notebook stored the two measurements as integers under `temperature` and `humidity` in the CSV. It compared **49 neighborhood sizes** using **eight-fold cross-validation** on 200 labeled examples. The sweep selected **seven neighbors** and recorded a **2.5% cross-validation error** at that setting. That error measures agreement with the notebook labels in the sweep used to choose the model.
 
 <figure class="my-4 mx-auto text-center" style="max-width: 430px;">
-  <img src="{{ '/assets/projects/smart-farm-irrigation-system/img/knn-cross-validation.webp' | relative_url }}" width="392" height="262" alt="The archived notebook plots cross-validation error for neighborhood sizes 1 through 49. The selected seven-neighbor model reaches an error of 0.025.">
-  <figcaption class="text-muted small mt-2">The original notebook plot records the model selection sweep. The notebook reports the selected value of seven neighbors.</figcaption>
+  <img src="{{ '/assets/projects/smart-farm-irrigation-system/img/knn-cross-validation.webp' | relative_url }}" width="392" height="262" alt="Cross-validation error for neighborhood sizes 1 through 49. The selected seven-neighbor model reaches an error of 0.025.">
+  <figcaption class="text-muted small mt-2">Cross-validation error by neighborhood size. We selected seven neighbors.</figcaption>
 </figure>
 
 The service fitted that configuration at startup. When the operator selected **AI control**, the telemetry callback fed the temperature and moisture fields to the model and published its binary output through the same command function used by **Open** and **Close**. In the notebook’s example, input `[25, 63]` produced label `0`, which the running service interpreted as a request to close the pump. A later manual command changed the mode back to manual, so subsequent readings continued to populate the dashboard without the model issuing new requests.

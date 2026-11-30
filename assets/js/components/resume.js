@@ -7,7 +7,7 @@
  * <article data-resume data-default-lang="en" data-remember-lang="false">
  *   <div id="lang-en">...</div>
  *   <div id="lang-cn" class="is-hidden">...</div>
- *   <button id="toggle-lang"><span id="toggle-lang-text">切换为中文</span></button>
+ *   <button id="toggle-lang" aria-label="切换为中文"><span id="toggle-lang-text">中文</span></button>
  *   <a id="download-btn" data-href-en="/resume_en.pdf" data-href-cn="/resume_cn.pdf">
  *     <span id="download-text">Download PDF</span>
  *   </a>
@@ -68,10 +68,13 @@
       if (en) en.classList.toggle('is-hidden', isCN);
       if (cn) cn.classList.toggle('is-hidden', !isCN);
 
-      if (toggleText) {
-        toggleText.textContent = isCN ? 'Switch to English' : '切换为中文';
+      if (toggleBtn) {
+        toggleBtn.lang = isCN ? 'en' : 'zh-Hans';
+        toggleBtn.setAttribute('aria-label', isCN ? 'Switch to English' : '切换为中文');
       }
+      if (toggleText) toggleText.textContent = isCN ? 'English' : '中文';
       if (downloadBtn) {
+        downloadBtn.lang = isCN ? 'zh-Hans' : 'en';
         const href = getHref(isCN ? 'cn' : 'en');
         if (href) downloadBtn.setAttribute('href', href);
       }

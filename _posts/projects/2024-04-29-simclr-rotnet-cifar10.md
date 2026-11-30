@@ -1,7 +1,7 @@
 ---
 title: Self-Supervised Learning on CIFAR-10 with SimCLR and RotNet
 date: 2024-04-29 07:02:37 +0800
-slug: project-4
+slug: simclr-rotnet
 categories: [Projects]
 tags: [self-supervised learning, computer vision, CIFAR-10]
 math: true
@@ -134,7 +134,7 @@ At each tested batch size, the measured peak top-1 accuracy improved from the 10
 
 <figure class="my-4 d-flex flex-column text-center" style="max-width: 690px; margin-inline: auto;">
   <img src="{{ '/assets/projects/simclr-rotnet-cifar10/img/batch-size-and-epochs.png' | relative_url }}" width="690" height="490" alt="SimCLR top-1 accuracy increases with pretraining epochs at batch sizes 64, 128, and 256. The supervised baseline is 93.65%.">
-  <figcaption class="text-muted small mt-2">Figure 4 from the course report. Each bar is the peak top-1 test accuracy of a classifier trained on all labels after pretraining at the indicated batch size and epoch count.</figcaption>
+  <figcaption class="text-muted small mt-2">Each bar is the peak top-1 test accuracy of a classifier trained on all labels after pretraining at the indicated batch size and epoch count.</figcaption>
 </figure>
 
 ### What changes when labels are scarce?
@@ -143,7 +143,7 @@ Across all three pretraining batch sizes, the largest gain came from increasing 
 
 <figure class="my-4 d-flex flex-column text-center" style="max-width: 742px; margin-inline: auto;">
   <img src="{{ '/assets/projects/simclr-rotnet-cifar10/img/label-efficiency.png' | relative_url }}" width="742" height="390" alt="SimCLR top-1 test accuracy rises fastest from 1% to 10% of labels for all three pretraining batch sizes. The batch size of 256 gives the highest curve.">
-  <figcaption class="text-muted small mt-2">Figure 5 from the course report. Each point is the peak classifier test accuracy in the label-fraction sweep after 500 epochs of SimCLR pretraining.</figcaption>
+  <figcaption class="text-muted small mt-2">Each point is the peak classifier test accuracy in the label-fraction sweep after 500 epochs of SimCLR pretraining.</figcaption>
 </figure>
 
 The report's method comparison gives the following top-1 accuracies. An em dash marks an unreported configuration.

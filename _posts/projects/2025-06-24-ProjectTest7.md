@@ -1,7 +1,7 @@
 ---
 title: ESP32-S3 Nixie Tube Clock
 date: 2025-06-24 14:00:00 +0800
-slug: project-7
+slug: nixie-clock
 categories: [Projects]
 tags: [embedded systems, PCB design, power electronics]
 description: A six-digit IN-17 clock with two custom Altium boards, a 64-bit SPI display driver, RTC and Wi-Fi synchronization, and sound-triggered display control.

@@ -1,6 +1,7 @@
 ---
 title: Doppler Speed Measurement and CPLD Display
 date: 2022-04-15 00:00:00 +0800
+slug: doppler-speed
 categories: [Projects]
 tags: [embedded systems, CPLD, RS-485]
 math: true
@@ -52,7 +53,7 @@ After soldering, we measured the bias at about **2.54 V** and found that the amp
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/doppler-speed-measurement/img/hb100-comparator-waveforms.png' | relative_url }}" width="800" height="480" alt="Oscilloscope capture of the front end with the HB100 connected. The analog signals are cyan and magenta, and the comparator's digital output is yellow.">
-  <figcaption class="text-muted small mt-2">Bench capture with the HB100 connected. The comparator turns the conditioned analog signal into edges that the STM32 can time. From my individual report.</figcaption>
+  <figcaption class="text-muted small mt-2">Bench capture with the HB100 connected. The comparator turns the conditioned analog signal into edges that the STM32 can time.</figcaption>
 </figure>
 
 ## Speed estimation on the STM32
@@ -89,7 +90,7 @@ The UART testbench sent both correct and deliberately incorrect parity bits. I u
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/doppler-speed-measurement/img/uart-isim-waveforms.png' | relative_url }}" width="1094" height="413" alt="ISim waveforms show the received value changing to hexadecimal 46, followed by transceiver enable and the UART transmit signal.">
-  <figcaption class="text-muted small mt-2">ISim capture from my logbook. The transceiver enable changes before the first transmit edge, leaving an idle interval for turnaround.</figcaption>
+  <figcaption class="text-muted small mt-2">In ISim, the transceiver enable changes before the first transmit edge, leaving an idle interval for turnaround.</figcaption>
 </figure>
 
 ## Designing a fifth-order high-pass for 50 Hz rejection

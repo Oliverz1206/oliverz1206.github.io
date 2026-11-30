@@ -1,7 +1,7 @@
 ---
 title: "From a MIPS Processor to Flappy Bird on FPGA"
 date: 2023-12-14 04:05:20 +0800
-slug: project-3
+slug: mips-flappy-bird
 categories: [Projects]
 tags: [FPGA, MIPS, Verilog]
 description: From a gate-level carry-lookahead ALU to a 32-bit MIPS-style processor and a Flappy Bird-style game with memory-mapped I/O and VGA graphics on the DE2-115 FPGA.

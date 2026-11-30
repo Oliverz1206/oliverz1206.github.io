@@ -1,6 +1,7 @@
 ---
 title: 50 W Forward Converter with Type III Voltage Control
 date: 2022-04-19 00:00:00 +0800
+slug: forward-50w
 categories: [Projects]
 tags: [power electronics, feedback control, PCB design]
 math: true
@@ -79,7 +80,7 @@ We started at fixed duty, obtaining about **10 V from a 35 V DC input** before c
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/forward-converter/img/mosfet-gate-drive.png' | relative_url }}" width="702" height="480" alt="Oscilloscope capture of the two MOSFET gate-to-source voltages. The yellow and cyan pulses have aligned rising and falling edges at approximately 106 kHz.">
-  <figcaption class="text-muted small mt-2">Measured gate-to-source voltages at the two MOSFETs. From the group final report.</figcaption>
+  <figcaption class="text-muted small mt-2">Measured gate-to-source voltages at the two MOSFETs.</figcaption>
 </figure>
 
 ## Closed-loop voltage regulation
@@ -126,7 +127,7 @@ An early Type III breadboard test at a crossover near ten times the LC resonance
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/forward-converter/img/type-iii-bode.jpg' | relative_url }}" width="612" height="525" alt="Type III open-loop Bode plot with a 60 degree phase margin and a 25.4 dB gain margin.">
-  <figcaption class="text-muted small mt-2">Modeled open-loop response of the selected Type III compensator. From the group final report.</figcaption>
+  <figcaption class="text-muted small mt-2">Modeled open-loop response of the selected Type III compensator.</figcaption>
 </figure>
 
 ### From PLECS to the bench
@@ -155,7 +156,7 @@ On the first attempt, switching noise interfered with the UC3524's current-limit
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/forward-converter/img/current-limit-load-sweep.png' | relative_url }}" width="1030" height="628" alt="Annotated PLECS load sweep showing load resistance falling, the output current leveling off near 1 amp, and the output voltage decreasing after current limiting begins.">
-  <figcaption class="text-muted small mt-2">Current-limit simulation from my logbook. The middle and bottom traces show the transition from voltage regulation to current limiting.</figcaption>
+  <figcaption class="text-muted small mt-2">The middle and bottom simulation traces show the transition from voltage regulation to current limiting.</figcaption>
 </figure>
 
 ### Prototyping digital PWM control

@@ -43,7 +43,7 @@ The schematic and PCB layout were developed in Altium Designer. The board outlin
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/publications/intelligent-sensing-for-smart-building/img/pcb-layout.png' | relative_url }}" width="1520" height="580" alt="Annotated front and rear PCB views show the sensing components, USB and charging circuits, antenna keepout, and battery lead slot.">
-  <figcaption class="text-muted small mt-2">Annotated PCB layout from the final thesis. The rear view highlights the antenna keepout and battery lead slot.</figcaption>
+  <figcaption class="text-muted small mt-2">Annotated PCB layout. The rear view highlights the antenna keepout and battery lead slot.</figcaption>
 </figure>
 
 A single USB-C port supports charging, firmware uploads, and serial debugging. The power path uses USB when connected and switches to a single-cell lithium-ion battery through a P-channel MOSFET when USB is removed. A TP4056 manages charging, and an AP7361 regulator supplies the 3.3 V rail. The USB input includes transient protection and reverse-current blocking. A CH340K USB-to-UART bridge provides access to the serial console. Its DTR and RTS lines drive the ESP32 reset and boot controls for automatic flashing. Physical buttons provide manual access to both controls during bench testing.
@@ -179,7 +179,7 @@ The table gives the thesis results from §5.4.4 alongside the test partition of 
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/publications/intelligent-sensing-for-smart-building/img/classroom-week-two.png' | relative_url }}" width="805" height="940" alt="Two pairs of small-classroom time traces compare the LSTM predictions above with the spectral-clustering reference below, using color to mark the estimated states.">
-  <figcaption class="text-muted small mt-2">Small-classroom results in the thesis. The upper plots color the CO₂ and PIR readings by LSTM output. The lower plots color the same readings by the spectral-clustering reference.</figcaption>
+  <figcaption class="text-muted small mt-2">Small-classroom results. The upper plots color the CO₂ and PIR readings by LSTM output. The lower plots color the same readings by the spectral-clustering reference.</figcaption>
 </figure>
 
 ### Discussion

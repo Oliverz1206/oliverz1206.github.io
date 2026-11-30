@@ -118,17 +118,23 @@
 
 :root[data-sidebar-fancy][data-bs-theme='dark'] #sidebar {
   $source-width: 403;
-  $visible-width: $source-width - 20;
+  $visible-width: $source-width - 62;
 
   --sidebar-image: url('../img/background/sidebar-dark.png');
   --sidebar-image-ratio: #{$visible-width} / 604;
   --sidebar-sky-image: url('../img/background/sidebar-dark-sky.webp');
   --sidebar-sky-color: #050208;
-  --sidebar-shade: linear-gradient(180deg, rgb(6 10 26 / 24%), rgb(6 10 26 / 48%) 60%, rgb(6 10 26 / 14%));
+  --sidebar-shade: linear-gradient(
+    180deg,
+    rgb(6 10 26 / 24%),
+    rgb(6 10 26 / 48%) 60%,
+    rgb(6 10 26 / 14%) calc(100% - 4rem),
+    #000 calc(100% - 1.5rem)
+  );
 
   &::before {
     /* Keep the foreground characters clear of the footer icons. */
-    bottom: 1rem;
+    bottom: 1.5rem;
     background-position: right bottom;
     background-size: calc(100% * $source-width / $visible-width) auto;
     mask-image: linear-gradient(transparent, #000 14% 96%, transparent);

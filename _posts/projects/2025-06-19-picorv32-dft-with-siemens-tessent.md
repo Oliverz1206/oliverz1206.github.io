@@ -1,7 +1,7 @@
 ---
 title: Design for Test of PicoRV32 with Siemens Tessent
 date: 2025-06-19 14:00:00 +0800
-slug: project-2
+slug: picorv32-dft
 categories: [Projects]
 tags: [Siemens Tessent, design for test, RISC-V]
 mermaid: true
@@ -44,7 +44,7 @@ We configured **60 internal scan chains** behind **two tester inputs and two tes
 
 <figure class="my-4">
   <img src="{{ '/assets/projects/picorv32-dft/img/edt-scan-paths.png' | relative_url }}" width="1800" height="900" alt="EDT mode uses two tester inputs, a decompressor, 60 short scan chains, a compactor, and two tester outputs. Bypass mode reuses the same cells in two long scan paths.">
-  <figcaption class="text-muted text-center small mt-2"><strong>Figure 2.</strong> Scan data paths for the PicoRV32 configuration. The EDT path is based on the architecture in <a href="https://doi.org/10.1109/TCAD.2004.826558">Rajski et al., <cite>Embedded Deterministic Test</cite>, Figure 1</a>.</figcaption>
+  <figcaption class="text-muted text-center small mt-2"><strong>Figure 2.</strong> Scan data paths for the PicoRV32 configuration. The EDT path follows the architecture in <a href="https://doi.org/10.1109/TCAD.2004.826558">Rajski et al., <cite>Embedded Deterministic Test</cite>, Figure 1</a>.</figcaption>
 </figure>
 
 ## 3. ATPG setup and fault coverage

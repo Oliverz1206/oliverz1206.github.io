@@ -1,6 +1,7 @@
 ---
 title: 2.4 kW Single-Phase Grid-Tied Inverter
 date: 2022-12-16 00:00:00 +0800
+slug: grid-inverter
 categories: [Projects]
 tags: [power electronics, grid-tied inverters, digital control, PLECS, MATLAB]
 math: true
@@ -55,7 +56,7 @@ $$
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/grid-interface-phasor.webp' | relative_url }}" width="1188" height="258" alt="Series L–R interface and phasors showing the inverter voltage leading the grid voltage.">
-  <figcaption class="text-muted small mt-2">The grid-interface equivalent circuit and the rated-export phasor construction. <span>(Report fig. 1)</span></figcaption>
+  <figcaption class="text-muted small mt-2">The grid-interface equivalent circuit and the rated-export phasor construction.</figcaption>
 </figure>
 
 I applied that command to a controlled voltage source in the averaged PLECS model. The grid absorbed **2.4 kW** after the startup transient. The current reached approximately **14.1 A peak**, with the voltage and current aligned in steady state. This provided an open-loop reference point for the later switching model.
@@ -63,7 +64,7 @@ I applied that command to a controlled voltage source in the averaged PLECS mode
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/averaged-open-loop-power.webp' | relative_url }}" width="1057" height="428" alt="Averaged-model grid power settles at 2.4 kW.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/averaged-grid-voltage-current.webp' | relative_url }}" width="1057" height="843" alt="Averaged grid voltage and current overlap in phase. The lower scope shows the current on its own scale.">
-  <figcaption class="text-muted small mt-2">Rated open-loop operation in the averaged model. The power settles at 2.4 kW, and the current and grid voltage are in phase. <span>(Report fig. 3–4)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Rated open-loop operation in the averaged model. The power settles at 2.4 kW, and the current and grid voltage are in phase.</figcaption>
 </figure>
 
 ## 2. Continuous current control in the averaged model
@@ -93,7 +94,7 @@ The MATLAB root-locus design gave $$65.827(s+2249)/s$$, close to the analytic $$
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/current-loop-block-diagram.webp' | relative_url }}" width="884" height="175" alt="Current controller drives the inverter command while the grid voltage enters as a subtractive disturbance ahead of the RL plant.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/current-loop-root-locus.webp' | relative_url }}" width="1198" height="723" alt="MATLAB root locus with the damping lines and frequency contour used to select the current-loop poles.">
-  <figcaption class="text-muted small mt-2">The current-loop plant and MATLAB root locus. The marked pole pair is near the intersection of the damping-ratio and natural-frequency targets. <span>(Report fig. 6–7)</span></figcaption>
+  <figcaption class="text-muted small mt-2">The current-loop plant and MATLAB root locus. The marked pole pair is near the intersection of the damping-ratio and natural-frequency targets.</figcaption>
 </figure>
 
 ### Checking current-loop poles and phase margin
@@ -132,19 +133,19 @@ At 3 s and 6 s, I stepped the export command to **+1.2 kW** and then **+2.4 kW**
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/averaged-current-model.webp' | relative_url }}" width="1264" height="553" alt="Averaged controlled-source model with power measurement, a signed current-reference generator, and PI feedback.">
-  <figcaption class="text-muted small mt-2">Averaged PLECS implementation, with the power-to-current reference generator and PI controller alongside the electrical model. <span>(Report fig. 10)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Averaged PLECS implementation, with the power-to-current reference generator and PI controller alongside the electrical model.</figcaption>
 </figure>
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/averaged-export-power-steps.webp' | relative_url }}" width="1076" height="435" alt="Averaged export power steps from zero to 1.2 kW and then 2.4 kW.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/averaged-current-tracking.webp' | relative_url }}" width="1221" height="608" alt="Actual and commanded current at positive half power and full power, with approximately 7 A and 14 A peak currents.">
-  <figcaption class="text-muted small mt-2">Grid power and steady-state current tracking at half and full export. <span>(Report fig. 11–12)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Grid power and steady-state current tracking at half and full export.</figcaption>
 </figure>
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/averaged-export-current-steps.webp' | relative_url }}" width="1007" height="468" alt="Actual and reference current during the zero-to-half and half-to-full export steps.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/averaged-import-current-steps.webp' | relative_url }}" width="982" height="468" alt="Actual and reference current during the zero-to-half and half-to-full import steps.">
-  <figcaption class="text-muted small mt-2">Averaged current-loop response around the two command changes. The upper row is export, and the lower row is import. <span>(Report fig. 14–15)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Averaged current-loop response around the two command changes. The upper row is export, and the lower row is import.</figcaption>
 </figure>
 
 ### Separating reference tracking from grid disturbance rejection
@@ -171,7 +172,7 @@ Evaluating the expression gives **0.51 A RMS**, or **0.72 A peak**, at about **�
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/zero-command-grid-current.webp' | relative_url }}" width="976" height="468" alt="Zero current reference with a roughly 0.7 A peak residual. Separate traces show the phase difference between grid current and voltage.">
-  <figcaption class="text-muted small mt-2">Zero command in the averaged model. A residual line-frequency current persists and is nearly in quadrature with the grid voltage. <span>(Report fig. 13)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Zero command in the averaged model. A residual line-frequency current persists and is nearly in quadrature with the grid voltage.</figcaption>
 </figure>
 
 ## 3. DC-link sizing and outer-loop design
@@ -227,12 +228,12 @@ The standalone averaged voltage loop settled near **600 V** after a startup over
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/dc-link-loop-block-diagram.webp' | relative_url }}" width="900" height="169" alt="DC-voltage control diagram with a squared reference, a voltage compensator, and the net-power-to-squared-voltage integrator.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/averaged-dc-link-startup.webp' | relative_url }}" width="1210" height="487" alt="The standalone averaged voltage loop rises from zero, overshoots, and settles at 600 V.">
-  <figcaption class="text-muted small mt-2">The nominal squared-voltage feedback model and its averaged startup response. <span>(Report fig. 16, 18)</span></figcaption>
+  <figcaption class="text-muted small mt-2">The nominal squared-voltage feedback model and its averaged startup response.</figcaption>
 </figure>
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/averaged-cascade-model.webp' | relative_url }}" width="1269" height="594" alt="Averaged cascade schematic with squared-voltage feedback, a power-to-current reference, and a PI current loop.">
-  <figcaption class="text-muted small mt-2">The averaged cascade connects the DC-voltage controller to the inner current reference and electrical model. This schematic is the archived plant variant. <span>(Report fig. 19)</span></figcaption>
+  <figcaption class="text-muted small mt-2">The averaged cascade connects the DC-voltage controller to the inner current reference and electrical model. This schematic is the archived plant variant.</figcaption>
 </figure>
 
 ## 4. Implementing and validating the switching bridge
@@ -253,7 +254,7 @@ The rated command reaches a peak modulation index of **0.579**. This duty relati
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/full-bridge-pwm-subsystems.webp' | relative_url }}" width="1259" height="284" alt="PLECS signal chain showing opposite reference commands for the two half-bridge PWM subsystems.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/full-bridge-switching-model.webp' | relative_url }}" width="1191" height="689" alt="Four-IGBT bridge with antiparallel diodes, an RL grid interface, a sinusoidal command, and power and voltage measurements.">
-  <figcaption class="text-muted small mt-2">The full-bridge and half-bridge PWM subsystems, followed by the open-loop switching model with its 600 V source and grid filter. <span>(Report fig. 22–23)</span></figcaption>
+  <figcaption class="text-muted small mt-2">The full-bridge and half-bridge PWM subsystems, followed by the open-loop switching model with its 600 V source and grid filter.</figcaption>
 </figure>
 
 I applied the original phasor command to the PWM input. The switching-period average of the output tracked the approximately **348 V peak** sinusoidal command, and the average grid power reached **2.4 kW**, matching the rated operating point of the controlled-source model.
@@ -261,7 +262,7 @@ I applied the original phasor command to the PWM input. The switching-period ave
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/pwm-average-voltage-tracking.webp' | relative_url }}" width="1098" height="443" alt="Reference and switching-period-averaged bridge voltage trace the same 50 Hz sinusoid.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/switching-open-loop-power.webp' | relative_url }}" width="1076" height="436" alt="Grid power of the open-loop switching bridge settles near 2.4 kW.">
-  <figcaption class="text-muted small mt-2">Open-loop switching validation. The average bridge voltage follows the modulator reference and grid power settles near 2.4 kW. <span>(Report fig. 24–25)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Open-loop switching validation. The average bridge voltage follows the modulator reference and grid power settles near 2.4 kW.</figcaption>
 </figure>
 
 ### Checking spectral content and worst-region current ripple
@@ -271,14 +272,14 @@ The bridge-voltage FFT showed the **50 Hz** fundamental and a first switching cl
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/bridge-voltage-spectrum.webp' | relative_url }}" width="1104" height="421" alt="Bridge-voltage spectrum with switching clusters near 20, 40, 60, and 80 kHz.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/bridge-voltage-sidebands.webp' | relative_url }}" width="880" height="377" alt="Fourier zooms show the 50 Hz fundamental and sidebands around the 20 kHz switching cluster.">
-  <figcaption class="text-muted small mt-2">Bridge-voltage Fourier spectrum and zooms around 50 Hz and 20 kHz. <span>(Report fig. 26–27)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Bridge-voltage Fourier spectrum and zooms around 50 Hz and 20 kHz.</figcaption>
 </figure>
 
 I inspected the grid-current trace near the **300 V** crossing predicted by the inductor calculation. The recorded cursor-window minimum and maximum were **10.5421 A** and **10.9706 A**, giving **0.4285 A peak-to-peak**, or **0.0715 A** below the 0.5 A limit in that interval.
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/grid-current-ripple.webp' | relative_url }}" width="1064" height="428" alt="Zoom on the triangular current ripple superimposed on the rising line-frequency current.">
-  <figcaption class="text-muted small mt-2">Simulated grid-current ripple near the predicted worst region. The plotted quantity is current in amperes. <span>(Report fig. 29)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Simulated grid-current ripple near the predicted worst region. The plotted quantity is current in amperes.</figcaption>
 </figure>
 
 ## 5. Comparing continuous and 10 kHz digital control
@@ -297,13 +298,13 @@ The high idle THD is normalized to the small residual fundamental at zero comman
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/switching-current-thd.webp' | relative_url }}" width="1165" height="474" alt="THD plateaus near 24 percent, 2.44 percent, and 1.22 percent as the export command increases.">
-  <figcaption class="text-muted small mt-2">Current THD from the continuous PI switching run. The brief spikes coincide with the power-step transitions. <span>(Report fig. 32)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Current THD from the continuous PI switching run. The brief spikes coincide with the power-step transitions.</figcaption>
 </figure>
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/continuous-export-current-steps.webp' | relative_url }}" width="1172" height="607" alt="Switching-model current and continuous-controller reference during both positive power steps.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/continuous-import-current-steps.webp' | relative_url }}" width="1187" height="616" alt="Switching-model current and continuous-controller reference during both negative power steps.">
-  <figcaption class="text-muted small mt-2">Continuous PI current tracking with switching enabled. Export is on top and import is below. The original scope ordinates in these current-step panels carry a voltage label. Both traces are grid current and reference current in amperes. <span>(Report fig. 33–34)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Continuous PI current tracking with switching enabled. Export is on top and import is below. The original scope ordinates in these current-step panels carry a voltage label. Both traces are grid current and reference current in amperes.</figcaption>
 </figure>
 
 ### Implementing the digital PI
@@ -351,13 +352,13 @@ I used the discrete controller with the same bridge and power-step timings in th
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/digital-bidirectional-power-steps.webp' | relative_url }}" width="1078" height="530" alt="Digital PI switching results show grid power steps to plus and minus 1.2 kW and 2.4 kW in separate runs.">
-  <figcaption class="text-muted small mt-2">Digital current control reproduces both power sequences. The left panel shows export and the right panel shows import. <span>(Report fig. 36)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Digital current control reproduces both power sequences. The left panel shows export and the right panel shows import.</figcaption>
 </figure>
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/digital-export-current-steps.webp' | relative_url }}" width="1008" height="507" alt="Discrete-controller current and reference at the zero-to-half and half-to-full export steps.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/digital-import-current-steps.webp' | relative_url }}" width="1016" height="507" alt="Discrete-controller current and reference at the zero-to-half and half-to-full import steps.">
-  <figcaption class="text-muted small mt-2">Digital PI current tracking at the two step times. Export is on top and import is below. The waveforms are currents in amperes. <span>(Report fig. 38)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Digital PI current tracking at the two step times. Export is on top and import is below. The waveforms are currents in amperes.</figcaption>
 </figure>
 
 ## 6. Regulating the DC link under changing source power
@@ -368,7 +369,7 @@ For the final switching simulation, I replaced the stiff 600 V supply with the *
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/zero-input-dc-link-ripple.webp' | relative_url }}" width="1102" height="450" alt="DC-link voltage spans roughly 599.97 to 600.03 V with zero DC input current.">
-  <figcaption class="text-muted small mt-2">DC-link waveform with the bus initially charged to 600 V and the DC source current set to zero. <span>(Report fig. 40)</span></figcaption>
+  <figcaption class="text-muted small mt-2">DC-link waveform with the bus initially charged to 600 V and the DC source current set to zero.</figcaption>
 </figure>
 
 ### Comparing the source-current steps with the energy model
@@ -386,12 +387,12 @@ A 2 A input step therefore causes an immediate **1.2 kW** power change from the 
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/dc-source-step-voltage.webp' | relative_url }}" width="1163" height="569" alt="Switching-model bus voltage near 3 s and 6 s, showing the two source-current step responses and their ripple envelopes.">
-  <figcaption class="text-muted small mt-2">Raw DC-link voltage at the 0-to-2 A and 2-to-4 A input steps. The 100 Hz ripple grows with exported power. <span>(Report fig. 42)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Raw DC-link voltage at the 0-to-2 A and 2-to-4 A input steps. The 100 Hz ripple grows with exported power.</figcaption>
 </figure>
 
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/dc-link-predicted-vs-simulated.webp' | relative_url }}" width="1194" height="569" alt="Predicted and averaged switching-model DC-link voltage overlaid at both source-current steps.">
-  <figcaption class="text-muted small mt-2">Predicted bus voltage versus the averaged switching-model voltage for the two source-current steps. <span>(Report fig. 43)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Predicted bus voltage versus the averaged switching-model voltage for the two source-current steps.</figcaption>
 </figure>
 
 ### Separating steady-state offset from ripple
@@ -407,7 +408,7 @@ The positive-voltage solution predicts a mean bus offset of **+0.54 V at 2 A** a
 <figure class="my-4 text-center">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/rated-dc-link-ripple.webp' | relative_url }}" width="1187" height="605" alt="Ten periods of 100 Hz DC-link ripple about a mean of approximately 601.1 V.">
   <img src="{{ '/assets/projects/grid-tied-inverter/img/rated-cascaded-grid-power.webp' | relative_url }}" width="1138" height="530" alt="Grid power from the full-current cascaded switching model settles near 2.4 kW.">
-  <figcaption class="text-muted small mt-2">Rated operation of the cascaded switching model. The bus varies from roughly 600.6 to 601.6 V, and the grid receives approximately 2.4 kW. <span>(Report fig. 44–45)</span></figcaption>
+  <figcaption class="text-muted small mt-2">Rated operation of the cascaded switching model. The bus varies from roughly 600.6 to 601.6 V, and the grid receives approximately 2.4 kW.</figcaption>
 </figure>
 
-The averaged models established the operating point and gave me equations for the two control loops. The switching model exposed the ripple, spectral clusters, and bus transients that those averaged equations smooth over. The validation used a prescribed grid phase, ideal switching timing, and a lumped inductor loss model. The figures come from my December 2022 coursework report, with original figure numbers shown in brackets. The additional frequency-domain, sampled-pole, and DC operating-point calculations use the parameters in the archived PLECS models.
+The averaged models established the operating point and gave me equations for the two control loops. The switching model exposed the ripple, spectral clusters, and bus transients that those averaged equations smooth over. The validation used a prescribed grid phase, ideal switching timing, and a lumped inductor loss model.

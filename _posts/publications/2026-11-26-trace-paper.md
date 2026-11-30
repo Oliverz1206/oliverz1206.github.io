@@ -146,7 +146,7 @@ We evaluate an operational transconductance amplifier (OTA), comparator (COMP), 
 
 <figure id="figure-5" class="my-4">
   <img src="/assets/publications/trace/img/circuit-topologies.png" width="1755" height="1128" alt="Transistor-level schematics for the LDO, comparator, bandgap reference, and operational transconductance amplifier.">
-  <figcaption class="text-muted text-center small mt-2"><strong>Figure 5 (paper appendix).</strong> Top row, LDO and comparator. Bottom row, bandgap reference and OTA.</figcaption>
+  <figcaption class="text-muted text-center small mt-2">Circuit topologies. Top row, LDO and comparator. Bottom row, bandgap reference and OTA.</figcaption>
 </figure>
 
 We compare tSS-BO (Gu et al., 2024), TuRBO (Eriksson et al., 2019), and adapted ADO-LLM and LEDRO. TRACE and its ablations use tSS-BO as their backend. Both BO baselines and all ablations use TRACE's phased evaluator. *Initial design + BO* disables online interventions, while *Refine only* and *Explore only* enable their respective operation. We measure testbench–corner simulations and episode wall time from initialization through verified feasibility. Simulation counts capture differences in the cost of individual candidates under phased evaluation.
