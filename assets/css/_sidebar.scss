@@ -72,8 +72,8 @@
   #sidebar .sidebar-bottom > * { margin: 0 .4375rem; }
 }
 
-/* Fancy uses the system color scheme and adds artwork to the sidebar. */
-:root[data-sidebar-fancy][data-bs-theme] #sidebar {
+/* Light and Dark each pair their color scheme with sidebar artwork. */
+#sidebar {
   --sidebar-image: url('../img/background/sidebar-light.png');
   --sidebar-image-ratio: 608 / 912;
   --sidebar-sky-image: url('../img/background/sidebar-light-sky.webp');
@@ -109,14 +109,9 @@
   }
 
   > nav .nav-link { color: inherit; }
-
-  .sidebar-bottom #mode-toggle {
-    > i[data-theme-mode] { display: none; }
-    > i[data-fancy-option] { display: block; }
-  }
 }
 
-:root[data-sidebar-fancy][data-bs-theme='dark'] #sidebar {
+:root[data-bs-theme='dark'] #sidebar {
   $source-width: 403;
   $visible-width: $source-width - 62;
 

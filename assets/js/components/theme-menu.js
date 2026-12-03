@@ -1,29 +1,47 @@
 const toggle = document.getElementById('mode-toggle');
 const menu = document.getElementById(toggle.getAttribute('aria-controls'));
 const options = menu.querySelectorAll('button[data-theme-mode]');
-const root = document.documentElement;
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const updateTheme = Theme.update.bind(Theme);
+let pendingTheme;
 
-toggle.addEventListener('shown.bs.dropdown', () => {
-  const fancy = root.hasAttribute('data-sidebar-fancy');
-  const mode = root.hasAttribute('data-theme-persisted') ? root.dataset.bsTheme : 'system';
+function syncSelection() {
+  const mode = pendingTheme?.mode ?? (Theme.isSystemTheme ? Theme.Mode.SYSTEM : Theme.resolvedTheme);
   for (const option of options) {
-    // Fancy and System both use Chirpy's system theme. Show only the selected option.
-    const fancyOption = option.hasAttribute('data-fancy-option');
-    const selected = fancy === fancyOption && option.dataset.themeMode === mode;
+    const selected = option.dataset.themeMode === mode;
     option.classList.toggle('active', selected);
     option.setAttribute('aria-pressed', String(selected));
   }
-});
+}
 
-menu.addEventListener('click', (event) => {
-  const selected = event.target.closest('button[data-theme-mode]');
-  if (!menu.contains(selected)) return;
+syncSelection();
+toggle.addEventListener('show.bs.dropdown', syncSelection);
 
-  const fancy = selected.hasAttribute('data-fancy-option');
-  root.toggleAttribute('data-sidebar-fancy', fancy);
-  if (fancy) localStorage.setItem('sidebar-fancy', 'true');
-  else localStorage.removeItem('sidebar-fancy');
-}, { capture: true });
+// Chirpy handles the menu click and theme preference. Animate the same-page color change.
+Theme.update = (mode) => {
+  pendingTheme?.transition.skipTransition();
+  pendingTheme = undefined;
+
+  const resolved = mode === Theme.Mode.SYSTEM
+    ? (systemDark.matches ? Theme.Mode.DARK : Theme.Mode.LIGHT)
+    : mode;
+
+  if (!document.startViewTransition || reducedMotion.matches || resolved === Theme.resolvedTheme) {
+    updateTheme(mode);
+    syncSelection();
+    return;
+  }
+
+  const transition = document.startViewTransition(() => {
+    if (pendingTheme?.transition === transition) {
+      pendingTheme = undefined;
+      updateTheme(mode);
+      syncSelection();
+    }
+  });
+  pendingTheme = { mode, transition };
+};
 
 toggle.addEventListener('hidden.bs.dropdown', (event) => {
   const selected = event.clickEvent?.target.closest('button[data-theme-mode]');

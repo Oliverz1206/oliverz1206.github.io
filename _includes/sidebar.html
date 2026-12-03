@@ -83,7 +83,6 @@
           {% for mode in theme_modes %}
             <i class="{{ theme_icons[forloop.index0] }}" data-theme-mode="{{ mode }}" aria-hidden="true"></i>
           {% endfor %}
-          <i class="fa-solid fa-wand-magic-sparkles" data-fancy-option aria-hidden="true"></i>
         </button>
         <ul id="sidebar-theme-menu" class="dropdown-menu rounded-3 mb-1 p-1">
           {% for mode in theme_modes %}
@@ -94,12 +93,6 @@
               </button>
             </li>
           {% endfor %}
-          <li>
-            <button class="dropdown-item d-flex align-items-center" type="button" data-theme-mode="system" data-fancy-option>
-              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-              Fancy
-            </button>
-          </li>
         </ul>
       </div>
       <script type="module" src="{{ '/assets/js/components/theme-menu.js' | relative_url }}"></script>

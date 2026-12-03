@@ -1,0 +1,78 @@
+# Notes 分类表
+# ----------------------------------------------------------------------------
+# 每篇笔记的 front matter 写 categories: [Notes, "<领域 name>", "<主题 name>"]，
+# 名称必须与这里的 name 完全一致（大小写、空格、符号都相同）。
+#   name   : 英文名，用于显示，也决定网址片段（自动转为小写连字符，如 Power & Energy → power-energy）
+#   zh     : 中文名，显示在英文名旁边
+#   desc   : 领域简介，显示在 Notes 页面该领域标题下（只用于一级领域）
+#   topics : 二级主题，按这里的顺序显示；写 [] 表示该领域不分主题，笔记直接列在领域下
+# 领域和主题的显示顺序就是本文件中的顺序；没有登记的分类仍会显示，但排在最后，
+# 构建时 _plugins/notes-taxonomy-check.rb 会给出提醒。
+# 注意：不同名称不能生成相同的网址片段，例如 "C" 和 "C++" 都会变成 c，
+# 新增 C 语言时应改名为 "C Language"。
+- name: Mathematics
+  zh: 数学
+  desc: 代数与微积分、积分变换、矩阵与微分方程、数值方法、向量分析、概率统计与数据分析
+  topics:
+    - {name: "Algebra, Calculus & Transforms", zh: 代数、微积分与变换}
+    - {name: "Linear Algebra, ODEs & Numerical Methods", zh: 线性代数、微分方程与数值方法}
+    - {name: "Vector Calculus & Fields", zh: 向量分析与电磁场}
+    - {name: "Probability, Statistics & Data", zh: 概率、统计与数据分析}
+- name: Circuits & Electronics
+  zh: 电路与电子
+  desc: 电路定律与暂态、半导体器件、晶体管放大器与运放、数字逻辑
+  topics:
+    - {name: Circuit Analysis, zh: 电路分析}
+    - {name: Semiconductor Devices, zh: 半导体器件}
+    - {name: Analogue Circuits, zh: 模拟电路}
+    - {name: Digital Electronics, zh: 数字电子}
+- name: Signals & Communications
+  zh: 信号、传感与通信
+  desc: 采样、频谱与滤波，传感器与测量，模拟与数字通信，射频与微波
+  topics:
+    - {name: "Signals, Sampling & Filters", zh: 信号、采样与滤波}
+    - {name: Sensors & Measurement, zh: 传感与测量}
+    - {name: Communication Systems, zh: 通信系统}
+    - {name: RF & Microwave, zh: 射频与微波}
+- name: Control
+  zh: 控制
+  desc: 传递函数与波特图、PI 设计、根轨迹、数字控制与并网逆变器控制
+  topics: []
+- name: Robotics
+  zh: 机器人
+  desc: 齐次变换与 D–H 参数、逆运动学与雅可比、机械臂动力学与单关节控制
+  topics: []
+- name: Power & Energy
+  zh: 电力与能源
+  desc: 磁路、变压器与电机，开关变换器与并网逆变器，电网、三相输电与新能源
+  topics:
+    - {name: Magnetics & Electric Machines, zh: 磁路与电机}
+    - {name: Power Electronics, zh: 电力电子}
+    - {name: Power Systems & Renewables, zh: 电网与新能源}
+- name: Computing & AI
+  zh: 计算与人工智能
+  desc: 神经网络与机器学习、计算机系统结构
+  topics:
+    - {name: Machine Learning, zh: 机器学习}
+    - {name: Computer Systems, zh: 计算机系统}
+- name: Programming
+  zh: 编程
+  desc: 编程入门与各语言笔记：C++、MATLAB
+  topics:
+    - {name: C++, zh: C++ 语言}
+    - {name: MATLAB, zh: MATLAB 计算与绘图}
+- name: Academic & Professional
+  zh: 学术与职业
+  desc: 学术阅读与写作、团队协作与职业伦理、商业计划与管理工具
+  topics:
+    - {name: Academic Writing, zh: 学术写作}
+    - {name: Professional Practice, zh: 职业实践}
+    - {name: Business & Management, zh: 商业与管理}
+- name: Tools & Workflow
+  zh: 工具与工作流
+  desc: 开发环境、LaTeX、Linux 命令行与 macOS 使用
+  topics:
+    - {name: Development Tools, zh: 开发工具}
+    - {name: LaTeX, zh: LaTeX 排版}
+    - {name: Linux, zh: Linux 命令行}
+    - {name: macOS, zh: macOS 使用}

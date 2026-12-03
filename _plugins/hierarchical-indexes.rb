@@ -82,6 +82,11 @@ module Jekyll
       # 注：下一行 `parts` 当前未被后续使用，保留不影响功能，属于可清理的冗余变量。
       parts = [top, l1, l2].compact
       data['title'] = (l2 || l1 || top).to_s
+      # 若 _data/notes.yml 中有中文名，标题写成「English | 中文」
+      tax = (site.data['notes'] || []).find { |t| t['name'].to_s == l1.to_s }
+      zh = if l2 && tax then ((tax['topics'] || []).find { |x| x['name'].to_s == l2.to_s } || {})['zh']
+           elsif tax then tax['zh'] end
+      data['title'] = "#{data['title']} | #{zh}" if zh
 
       # 根据层级筛选文章：只收集与 (top, l1?, l2?) 完全匹配的 posts
       docs = site.posts.docs.select do |p|
@@ -91,7 +96,15 @@ module Jekyll
         ok &&= (cats[1].to_s == l1.to_s) if l1
         ok &&= (cats[2].to_s == l2.to_s) if l2
         ok
-      end.sort_by { |p| p.data['date'] || p.date }.reverse  # 时间倒序（优先 front matter 的 date）
+      end
+      # 排序：先按 _data/notes.yml 中二级主题的顺序，再按 note_order，最后按日期倒序
+      tax = (site.data['notes'] || []).find { |t| t['name'].to_s == l1.to_s }
+      topics = tax ? (tax['topics'] || []).map { |x| x['name'].to_s } : []
+      docs = docs.sort_by do |p|
+        cats = p.data['categories']
+        ti = topics.index(cats[2].to_s) || topics.size
+        [ti, (p.data['note_order'] || 9999).to_i, -((p.data['date'] || p.date).to_time.to_i)]
+      end
 
       data['posts'] = docs  # 提供给布局循环输出文章列表
     end
