@@ -28,26 +28,22 @@
   background-color: var(--card-header-bg, var(--sidebar-bg));
 }
 
-[data-lists] .l1-details {
-  display: grid;
-  grid-template-columns: minmax(0, max-content) max-content;
-  align-items: baseline;
-  column-gap: 0.75rem;
-  min-width: 0;
-}
+[data-lists] .l1-details { min-width: 0; }
 
 [data-lists] .l1-description {
-  grid-column: 1 / -1;
   margin-top: 0.25rem;
   font-size: 0.75rem;
   line-height: 1.45;
   color: var(--label-color);
 }
 
+[data-lists] .l1-count {
+  text-align: end;
+  white-space: nowrap;
+}
+
 @media (max-width: 575.98px) {
-  [data-lists] .l1-details { grid-template-columns: minmax(0, 1fr); }
-  [data-lists] .l1-description { grid-row: 2; }
-  [data-lists] .l1-count { margin-top: 0.25rem; }
+  [data-lists] .l1-count > span { display: block; }
 }
 
 /* 二级目录：箭头和文件夹间距 */

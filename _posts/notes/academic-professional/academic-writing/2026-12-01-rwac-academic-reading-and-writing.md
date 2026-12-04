@@ -567,6 +567,8 @@ thesis 的写法取决于文章类型：
 
 概括要舍弃例子、重复和细节，只保留与论证相关的主要观点。三段话的药物试验流程，可以概括成一句：*New drugs are tested first for safety, then for their potential to treat a disease, and finally against existing treatments.*
 
+概括长文之前，可以先用“划分与描述”把原文分成几个功能部分，并为每部分写一个主题短语，见 [Professional Writing ｜ 专业写作]({% link _posts/notes/academic-professional/academic-writing/2026-12-04-egr706-professional-writing.md %}#divide-and-describe)。
+
 ### 引文的两种形式
 
 | 形式 | 例子 | 特点 |

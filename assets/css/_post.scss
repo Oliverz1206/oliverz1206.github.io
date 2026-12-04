@@ -11,6 +11,24 @@
   margin-bottom: 0.85rem;             /* 底部间距，避免贴近Metadata */
 }
 
+.post-content .table-wrapper:has(> table:not(.rouge-table)) {
+  overflow: auto hidden;
+
+  > table {
+    margin-inline: auto;
+    overflow: visible;
+
+    > :is(thead, tbody, tfoot) > tr {
+      > :is(th, td) {
+        padding-inline: clamp(.5rem, 2vw, 1rem);
+        white-space: normal;
+      }
+
+      > td { overflow-wrap: anywhere; }
+    }
+  }
+}
+
 @media (min-width: 992px) {
   .compact-figures .post-meta .preview-img,
   .compact-figures .content > figure {

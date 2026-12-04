@@ -7,136 +7,115 @@ tags: [Analog Circuit Sizing, Bayesian Optimization, LLM]
 math: true
 authors: [yunfan_zhang, yanze_zhou, yangbo_wei, min_gao, junzhuo_zhou, ting_jung_lin, lei_he]
 description: >-
-  TRACE combines Bayesian optimization with an LLM that uses simulation diagnostics to guide analog circuit sizing.
+  TRACE lets an LLM decide whether, when and at what scope to intervene in Bayesian optimization for analog sizing, using bounded diagnostic views of the simulation history, and returns a simulator-verified design with 2–5× fewer simulations than tSS-BO.
 teaser:
   path: /assets/publications/trace/img/llm-sizing-teaser.webp
   alt: An illustrative sizing trajectory shows BO samples as circles and LLM probes as stars. TRACE explores a new region and reaches the specification target. An OTA schematic with 15 sizing variables appears alongside the plot.
   card_fit: contain
 ---
 
-[Download the full paper (PDF)]({{ '/assets/files/TRACE.pdf' | relative_url }}){: download="TRACE.pdf" } [Download BibTeX]({{ '/assets/files/TRACE.bib' | relative_url }}){: .ms-3 download="TRACE.bib" }
+**Preprint, under review, 2026.** [Download the full paper (PDF)]({{ '/assets/files/TRACE.pdf' | relative_url }}){: download="TRACE.pdf" } [Download BibTeX]({{ '/assets/files/TRACE.bib' | relative_url }}){: .ms-3 download="TRACE.bib" }
 
 ## Abstract
 
-An analog circuit sizing task must reconcile competing specifications across testbenches and process, voltage, and temperature corners through costly circuit simulations. Bayesian optimization (BO) reuses these evaluations to guide sampling, but a stalled loss curve alone does not identify the circuit-level cause or the intervention it calls for. We introduce TRACE, an LLM-orchestrated framework that composes the sizing workflow online as simulation evidence accumulates. At each decision point, TRACE refreshes six diagnostic views of the committed results, reads them alongside device roles and circuit topology, and decides *whether, when, and at what scope* to act: continue BO, refine a local candidate, explore an unsampled region, or revise the sizing task. Each decision stays bound to the evidence available when it was made, so an episode can be replayed and its design checked against simulator records. On four circuits in a TSMC 28 nm process with Cadence Spectre, TRACE returns a fully verified design in every run and achieves the lowest mean simulation count among the compared methods. Relative to TRACE, tSS-BO requires 2.09–4.96× as many simulations and 1.62–3.96× as much wall time. Action ablations show that neither single intervention is uniformly best across the tested circuits.
+Analog circuit sizing must satisfy competing specifications across testbenches and process, voltage and temperature (PVT) corners, and every candidate costs circuit simulations. Bayesian optimization (BO) reuses those simulations efficiently, but it sees the circuit only through a scalar loss: when the loss stalls, BO cannot tell a parameter range that is too tight from a trade-off between specifications or an error in the task itself, and each calls for a different response. TRACE lets an LLM agent make that call. At each decision point it reads six bounded diagnostic views of the committed simulation history alongside device roles and topology, and decides *whether, when and at what scope* to act: let BO continue, refine one candidate, explore a new region, or revise the sizing task. Every decision is bound to the evidence available when it was made, so an episode can be replayed and its final design checked against simulator records. On four circuits in a TSMC 28 nm process with Cadence Spectre, TRACE returns a fully verified design in every run with the lowest mean simulation count of all compared methods. tSS-BO, its own BO backend, needs 2.09–4.96× as many simulations and 1.62–3.96× as much wall time.
+
+| At a glance | |
+| --- | --- |
+| Task | Size analog circuits to meet every specification on every testbench and PVT corner |
+| Approach | An LLM orchestrates a BO backend with four operations: Hold, Refine, Explore, Revise |
+| Interface | Six diagnostic views that keep each decision's evidence bounded as history grows |
+| Setting | OTA, comparator, LDO and bandgap reference; TSMC 28 nm, Cadence Spectre |
+| Cost | Fewest simulations on all four circuits; tSS-BO needs 2.1–5.0× more |
+| Decision overhead | Views cut LLM inference time per decision by 33–45% |
+| Robustness | Recovers a verified design from all four deliberately restricted setups, where BO alone finds none in five hours |
 
 ## 1. Introduction
 
-Analog circuit sizing selects device parameters for a fixed topology so that a design meets every specification across testbenches and process, voltage, and temperature (PVT) corners. Each candidate is evaluated by circuit simulation. Bayesian optimization (BO) reuses these costly evaluations to guide further sampling (Lyu et al., 2018; Touloupas et al., 2021). A parameter bound that is too tight, a trade-off between specifications, and an error in the task definition can all flatten the aggregate loss curve, while calling for different responses. A designer can distinguish these cases using device roles and the simulation record. An LLM agent can reason over the same context.
+Sizing selects device parameters for a fixed topology so that a design meets every specification across testbenches and PVT corners. Bayesian optimization is the standard way to spend the simulation budget, and recent work adds LLMs at fixed points in the search: ADO-LLM proposes candidates alongside BO, LEDRO and ASTRA narrow the parameter ranges, AnaFlow and TopoSizing interpret results to guide sampling, and AutoSizer revises the search space in an outer loop. Each method commits in advance to one kind of intervention. Three problems remain:
+
+1. **A stalled loss has several causes.** A bound that excludes good designs, a trade-off between specifications and a defect in the task definition all flatten the same curve. A designer separates them by reading device roles and the simulation record; BO cannot.
+2. **The best intervention changes with the circuit and the moment.** Probing one candidate, sampling a new region and changing the task have very different costs and payoffs, and which one pays off depends on the current state of the search.
+3. **LLM decisions are hard to audit.** BO keeps committing results while the LLM deliberates, an episode can accumulate hundreds of candidates, and the task itself may change mid-episode. Without care, it becomes impossible to say what evidence a decision used or which operation produced an improvement.
+
+### Key insight: decide the scope of intervention, not just the next point
+
+The question is not only *what* candidate an LLM should propose, but *whether* to intervene at all, *when*, and *at what scope*, from a single candidate to a region to the task definition. The right scope follows from the cause of the stall, which can be diagnosed from the simulation record read together with circuit context. Our ablations support this framing directly: on the LDO the better single intervention is exploration, on the bandgap reference it is local refinement, and only the combination is best on both.
+
+A second observation shapes how the agent should act. Low loss in a region partly reflects where BO *chose* to sample. Narrowing the space on that evidence can remove designs that were never tried, and an excluded region produces no further observations, so the mistake can never surface later. Restraint is therefore an action in its own right: the agent may wait while BO gathers evidence, and it must show evidence of a genuine configuration defect before changing the task.
 
 <figure id="figure-1" class="my-4">
   <img src="/assets/publications/trace/img/concept.png" width="2000" height="805" alt="Illustrative loss curves show a BO plateau and a TRACE episode that finds a new region and reaches all specifications.">
   <figcaption class="text-muted text-center small mt-2"><strong>Figure 1.</strong> A stalled loss curve can have several circuit-level causes. TRACE reads simulation evidence and chooses when and how to intervene while BO samples from the shared history. The curves are illustrative.</figcaption>
 </figure>
 
-Recent methods attach LLM reasoning to specific stages of the search. ADO-LLM proposes candidates alongside BO (Yin et al., 2024). LEDRO and ASTRA refine parameter ranges or focus on influential variables (Kochar et al., 2025; Xing et al., 2025). AnaFlow and TopoSizing interpret results to guide sampling and parameter changes (Ahmadzadeh et al., 2025; Wei et al., 2025), and AutoSizer revises the search space and coordinates optimizers in an outer loop (Yu et al., 2026). The value of each intervention depends on the current search state and the cost of acting. We ask how an agent should choose the timing and type of intervention within a single sizing episode and preserve the evidence that informed each choice.
+## 2. Problem Formulation
 
-TRACE couples an LLM agent with a BO backend. The LLM configures the sizing task, provides an initial design, and then runs a decision loop alongside BO. It reads six views of the shared simulation history and chooses whether to let BO continue, refine a candidate, explore a region, or revise the task. The LLM specifies the circuit-specific arguments for its chosen operation. The sequence of operations takes shape during the episode as results accumulate.
-
-The system makes three contributions.
-
-1. **Closed-loop sizing.** The agent intervenes at the scope the search calls for, from a single candidate to an unexplored region or the task definition itself. When the evidence is inconclusive, it can let BO continue and consider intervening after more results arrive.
-2. **Diagnostic views between the optimizer and the agent.** The system distills optimizer statistics into bounded evidence that the LLM can cite. The summaries retain the same structure as the search history grows and can be computed at each decision point.
-3. **Decision records for asynchronous orchestration.** TRACE records the evidence considered at each decision and links delayed simulation outcomes to the operations that requested them. The resulting record supports replay without new simulations and final design verification against simulator outputs.
-
-Across five runs per method and circuit, TRACE has the lowest mean simulation count on all four TSMC 28 nm circuits. The experiments also examine which interventions help on each circuit, how diagnostic views affect reasoning overhead, and whether task revision recovers designs from restrictive initial configurations.
-
-## 2. Related Work
-
-**LLM-guided sizing.** ADO-LLM pairs Gaussian-process BO with LLM proposals conditioned on selected designs from a shared history. LEDRO alternates LLM-proposed ranges with numerical optimization and feedback. AutoSizer combines algorithm selection in an inner loop with search-space revision in an outer loop. TRACE uses one BO backend and adapts the timing and scope of LLM interventions as evidence accumulates.
-
-**Online workflow selection.** ADAS searches agent programs, and AFlow searches code-represented workflows using execution feedback (Hu et al., 2025; Zhang et al., 2025). Dynamic algorithm configuration adapts parameters during execution (Biedenkapp et al., 2020), and BO portfolios select acquisition rules (Hoffman et al., 2011). TRACE's choices act on the circuit-sizing workflow itself, from a single probe to a revision of the task configuration.
-
-**Evidence and memory.** AnalogAgent distills execution feedback into an evolving memory and retrieves guidance for future attempts (Bao et al., 2026). Stored experience can inform later attempts. TRACE's diagnostic views organize committed observations into a current search state from which the agent chooses operations. The views are computed deterministically at each decision point.
-
-**Long-horizon and asynchronous agents.** ReAct interleaves reasoning and tool use, and Reflexion retains feedback for subsequent trials (Yao et al., 2023; Shinn et al., 2023). Long-task evaluations examine sustained execution (Kwa et al., 2025). Asynchronous BO handles parallel evaluations with different completion times, and delayed-feedback learning studies decisions whose outcomes arrive later (Kandasamy et al., 2018; Joulani et al., 2013). In TRACE, BO can commit results while the LLM deliberates, and the task configuration can change during an episode. Each result remains associated with its originating operation and revision so the episode can be reconstructed step by step.
-
-## 3. Method
-
-### Problem setting
-
-Sizing seeks device parameters $$\mathbf{x}$$ for a fixed topology within a process design kit (PDK) domain $$\mathcal{X}$$ that satisfy all declared constraints.
+Sizing seeks device parameters $$\mathbf{x}$$ in the process design kit's domain $$\mathcal{X}$$ that satisfy every normalized specification margin:
 
 $$
 \text{find}\quad \mathbf{x}\in\mathcal{X}
-\quad \text{subject to}\quad m_i(\mathbf{x})\geq 0,\qquad i=1,\ldots,N_c,
+\quad \text{subject to}\quad m_i(\mathbf{x})\geq 0,\qquad i=1,\ldots,N_c .
 $$
 
-where each specification margin $$m_i$$ is normalized to a fixed scale. BO uses the simulator-reported scalar loss to guide the search. A design is accepted only when simulator records verify every declared bound and device operating region on every required testbench and PVT corner. Evaluation proceeds in phases, starting at nominal conditions and moving to harsher corners. A candidate that fails an early screening criterion can cost fewer simulations than a full evaluation, so the cost of sizing cannot be inferred from candidate count alone.
+The **acceptance contract** fixes the specification bounds, testbenches, corners and required device operating regions for the whole episode, so success can never come from loosening the target. Within it, the **working surface** is what BO searches: the independent widths, lengths and finger counts, their ranges, and matching and ratio constraints. Each configuration of the working surface and evaluation settings is a *task revision*.
 
-The **working surface** is the part of the task that BO searches. It contains independent physical parameters such as width, length, and finger count, together with their ranges and matching and ratio constraints. It is drawn from a **reference surface** that holds the parameter bounds declared at configuration. The task also includes the required device operating regions and the evaluation and optimizer settings. Each configuration is a *task revision*. A candidate is a complete assignment of working-surface parameters, and its result is *committed* when it enters the shared simulation history.
+We cast orchestration as a sequential decision problem that runs alongside BO. Let $$\mathcal{H}_{\tau(t)}$$ be the history committed when decision $$t$$ begins. The decision state $$s_t$$ is a fixed set of diagnostic views computed from $$\mathcal{H}_{\tau(t)}$$, and the agent chooses an operation and its circuit-specific arguments:
 
-### The TRACE decision loop
+$$
+a_t \in \{\textsf{Hold},\ \textsf{Refine},\ \textsf{Explore},\ \textsf{Revise}\}.
+$$
 
-TRACE runs the LLM decision loop alongside BO. The two loops advance at different rates because BO may commit several results while the LLM deliberates. Each decision starts from all results already committed by either loop. The LLM receives six diagnostic views of that history along with circuit context, chooses an operation, and supplies its circuit-specific arguments. The pace of decisions depends on how long deliberation takes and which results the operation awaits.
+The objective is to reach a design that simulator records verify against the full contract with as few testbench–corner simulations as possible. We count simulations rather than candidates because evaluation is phased, from nominal to harsher corners, and a candidate rejected early costs far less than a complete one.
 
-If $$\mathcal{H}_{\tau(t)}$$ denotes the history committed when decision $$t$$ begins, the decision state $$s_t$$ consists of the six views computed from $$\mathcal{H}_{\tau(t)}$$. The LLM uses that state and the circuit context as inputs to choose one of four operations $$a_t$$ and its arguments.
+## 3. Method
 
 <figure id="figure-2" class="my-4">
   <img src="/assets/publications/trace/img/workflow.png" width="2400" height="953" alt="TRACE initializes the task, summarizes shared simulation history into six views, selects one of four operations, and verifies the final design.">
-  <figcaption class="text-muted text-center small mt-2"><strong>Figure 2.</strong> TRACE composes the sizing workflow in a decision loop that runs alongside BO. The LLM reads six diagnostic views, selects an operation, and supplies its circuit-specific arguments.</figcaption>
+  <figcaption class="text-muted text-center small mt-2"><strong>Figure 2.</strong> TRACE composes the sizing workflow in a decision loop that runs alongside BO. The LLM reads six diagnostic views, selects an operation and supplies its circuit-specific arguments.</figcaption>
 </figure>
-
-**Algorithm 1. A TRACE sizing episode**
-
-1. Use the topology, circuit knowledge, and acceptance contract to configure the task. Run the initial design and start BO from the resulting simulation history.
-2. At each decision, snapshot the committed BO and LLM results. Compute the six views and let the LLM select an operation and specify its arguments.
-3. For Hold, wait for at least three new BO results. For Refine, submit a candidate near a verified parent while BO runs. For Explore, pause BO for a batch of regional probes and resume after exploration. For Revise, reconfigure the task, rescore compatible history, and restart BO.
-4. Wait for the results required by the operation. Repeat until a zero-loss candidate passes final review.
 
 ### Task setup and initial design
 
-The LLM reads the netlist and gathers published material on the topology. It identifies device roles, confirms matching and ratio constraints, and estimates nominal values from first-order design equations such as the $$g_m/I_D$$ methodology (Silveira et al., 1996). It sets working ranges around those values and organizes evaluation into phases that screen critical specifications first. The user specification fixes the **acceptance contract** throughout the episode, including specification bounds and required testbenches, corners, and operating regions.
-
-The LLM then probes the configuration with up to four batches of five candidates. It states what each batch tests and reads its results before proposing the next. These batches check that the configuration runs and returns required outputs, give diagnostic views evidence along distinct parameter directions, and warm-start BO. Probing ends once these goals are met or all four batches are used.
+The LLM reads the netlist and published material on the topology, identifies device roles, confirms matching constraints, and estimates nominal sizes from first-order design equations such as the $$g_m/I_D$$ method. It sets working ranges around those values and orders evaluation so that critical specifications are screened first. It then probes the configuration with up to four batches of five candidates, stating what each batch tests, to confirm the setup runs, give the views evidence along distinct parameter directions and warm-start BO.
 
 ### Six diagnostic views
 
-TRACE recomputes the views before each decision from the results admitted by a fixed intake rule. The views return bounded evidence, counterevidence, and unknowns. Evaluation failures are tracked separately from poor measured performance. The six views cover the incumbent, progress, and possible causes of a stall.
+Before every decision, TRACE recomputes six views from the committed history. Each returns bounded evidence, counterevidence and unknowns, and evaluation failures are kept apart from poor measured performance.
 
-1. **Specification trade-offs.** The incumbent is the lowest-loss verified candidate with full output coverage. Up to eight non-dominated candidates show which specifications compete and offer alternative parents for refinement. Each specification carries a signed margin measured at its worst corner.
-2. **BO progress.** The view checks loss improvement and slope across the last twelve verified candidates. It also counts the fraction of recent candidates close to an earlier point, so a loss plateau can be read alongside evidence of continued search. For recent candidates $$\mathcal{K}_t$$, the near-duplicate fraction is
+1. **Specification trade-offs:** the incumbent and up to eight non-dominated alternatives, with each specification's worst-corner margin.
+2. **BO progress:** loss improvement and slope over the last twelve verified candidates, together with the fraction of recent candidates that nearly duplicate an earlier one, so a plateau can be told apart from a search that is still moving.
+3. **Local opportunity:** distance-weighted ridge models around the best comparable candidate. A proposed direction must predict held-out neighbours and preserve protected margins; thin evidence is reported as unknown.
+4. **Search-space coverage:** whether the best candidates crowd against parameter bounds more than the rest, how concentrated sampling is, and which declared degrees of freedom the working surface has left out.
+5. **Setup health:** failure groups by termination mode and affected metric, to help separate configuration defects from hard regions.
+6. **Feedback from earlier actions:** which previous interventions improved a region and which did not, across task revisions.
 
-   $$
-   \nu_t=\frac{1}{|\mathcal{K}_t|}\sum_{i\in\mathcal{K}_t}\mathbf{1}\!\left[\min_{i'<i}d(i,i')\leq 0.02\right],
-   $$
+The views are an interface between the optimizer and the agent. An episode can grow to hundreds of candidates, and how well an LLM uses a piece of evidence can depend on where it sits in a long context. The views keep the input to each decision bounded in size and fixed in structure, while the agent can still choose any operation.
 
-   where $$d$$ is the mean absolute distance over shared parameters on the normalized working surface.
-3. **Local opportunity.** Distance-weighted ridge models relate specification changes to parameter changes around the best comparable candidate. The view uses up to twelve neighbours evaluated under the same configuration and coverage. A proposed direction must predict held-out neighbours, repeat consistently, and preserve protected margins. Thinner evidence yields an unknown.
-4. **Search-space coverage.** The view compares how often the lowest-loss quarter hits each parameter bound with how often all comparable candidates do. It also reports sampling concentration, newly visited regions, and degrees of freedom present in the reference surface that are absent from the working surface.
-5. **Setup health.** Failure groups distinguish termination modes, causes, and affected metrics. The view weighs these groups against recent verified candidates from the current revision to help identify configuration defects.
-6. **Feedback from earlier actions.** Each resolved result is linked to the decision that produced it. The view spans task revisions and shows which previous interventions improved a region and which yielded little gain.
+### Four operations
 
-The views summarize evidence already in the history and keep the amount of information supplied to each decision bounded as the episode grows. A sizing episode can accumulate hundreds of candidates, and an LLM's use of relevant evidence can depend on where it appears in a long context (Liu et al., 2024). The views summarize the growing history from a fixed set of perspectives using bounded representative lists. A model can derive the same evidence from raw records, which provides the comparison for the reasoning-overhead experiment. The views inform the agent's judgment, and all four operations remain available at each decision.
+- **Hold.** Let BO commit at least three more results before deciding again. A single new result barely changes the views, so waiting is how an uncertain hypothesis gathers evidence.
+- **Refine.** Submit one candidate near a verified parent while BO keeps running. The result enters the shared history whether it supports the proposed direction or not.
+- **Explore.** Pause BO and probe a promising region with five candidates. Novelty is checked before simulation, and the batch is judged by whether it reaches new ground and produces a competitive candidate. A batch is used because the claim concerns a region, and one point would barely move a surrogate fitted to the whole history.
+- **Revise.** Repair an evidenced configuration defect, such as a range that excludes good designs or a matching constraint that ties the wrong devices, then restart BO. The full history is kept and attributed to its revision.
 
-### Four orchestration operations
+Hold and Revise express the same restraint from opposite ends: the agent is never obliged to act, and changing the task, which resets the search state BO has built, requires the strongest evidence.
 
-The agent combines the views with circuit topology and device roles to choose an operation and its arguments. Boundary clustering can motivate exploration within the current working surface. Competing specifications can motivate refinement from an alternative parent, while setup-health evidence can justify revising the task.
+## 4. Making Decisions Auditable
 
-- **Hold.** Allow BO to commit at least three more results before the next decision. This gives productive search time to continue and lets uncertain hypotheses accumulate evidence.
-- **Refine.** Submit one candidate near a verified parent while BO keeps running. The result enters the shared history whether it supports the proposed direction or contradicts it.
-- **Explore.** Pause BO and submit five candidates in a promising region. Novelty is checked before simulation, and a batch with too few new points can be redesigned once. Candidates are compared against the best verified historical loss, with one additional round allowed if none comes within the prescribed tolerance. Exploration leaves the working surface in place and lets later refinements exploit promising results.
-- **Revise.** Repair an evidenced configuration defect, such as a range that excludes good designs or a matching constraint that ties the wrong devices. TRACE checks the revised configuration and restarts BO while retaining the original history and attributing each observation to its revision. The acceptance contract continues to apply. A revision has costs because the surrogate must build up observations under the revised task, so the agent requires evidence of a configuration defect before acting.
+TRACE treats the agent's reasoning as something to be checked, not trusted.
 
-Explore uses a batch because the claim concerns a region. A single point offers limited evidence of its potential and may have little effect on a surrogate fitted to the full history. The batch is judged by whether it visits new ground and produces a competitive candidate. Once those results enter the shared history, BO and subsequent refinements can build on them.
+- **Frozen evidence.** Each decision is made from a frozen brief. The operation, rationale and cited evidence are recorded before execution, so later results can be used to evaluate a decision but never appear as evidence it had.
+- **Correct attribution under asynchrony.** BO commits results while the LLM deliberates. Each delayed result is credited only to the operation that submitted it, and stays tagged with its task revision. Because those results also feed the surrogate, later improvements are reported as observational, not causal.
+- **Replay without new simulations.** These records let an episode be reconstructed and replayed one decision at a time.
+- **Acceptance rests on the simulator.** An exact zero-loss candidate triggers a final review in which the LLM inspects simulated waveforms. Acceptance requires simulator evidence that every bound and operating region is met on every required testbench and corner, never an unverified LLM judgment or the scalar loss alone.
+- **Revisions cannot move the goalposts.** The acceptance contract stays fixed across every revision.
 
-Hold leaves a hypothesis open while BO collects evidence. A single new result may barely change the views, so the agent waits through several results before deciding again. Revision requires stronger evidence because BO has sampled where it expected improvement. Narrowing the space based on those observations can exclude untested designs, and those regions stop yielding evidence once excluded. Repeated changes also cost the surrogate observations under a common definition of the task.
+## 5. Experiments
 
-### Decision records and acceptance
+We evaluate an operational transconductance amplifier (OTA), a comparator (COMP), a low-dropout regulator (LDO) and a bandgap reference (BGR) in a TSMC 28 nm process, with Cadence Virtuoso and Spectre on four parallel simulator instances and GPT-6 Astra at medium reasoning effort.
 
-Each decision uses a frozen brief. TRACE records the selected operation, rationale, and evidence before execution. Delayed outcomes are attributed only to the operation that submitted their candidates. Those candidates also enter the surrogate and can influence later BO proposals, so later improvements remain observational. These records support replay one decision at a time.
-
-An exact zero-loss candidate triggers a final review, the stage at which the LLM inspects simulated waveforms. Acceptance requires simulator evidence that the design satisfies the contract. The PDF appendix details the evidence store, replay, and reuse of observations after revision.
-
-## 4. Experiments
-
-### Tasks and setup
-
-We evaluate an operational transconductance amplifier (OTA), comparator (COMP), low-dropout regulator (LDO), and bandgap reference (BGR). Acceptance requires verification of specifications and device operating constraints on every required testbench and corner. The environment uses a TSMC 28 nm PDK, Cadence Virtuoso and Spectre, four parallel Spectre instances, and GPT-6 Astra at medium reasoning effort. The diagnostic-view ablation also uses DeepSeek V4.1 Flash Max.
-
-**Table 1. Circuit scale and full-evaluation cost.** Variables are independent sizing parameters. Grid size counts their discrete combinations, and each simulation is a distinct testbench–corner run.
-
-| Circuit | Difficulty | Devices | Variables | Grid size | Specs | Sims / eval |
+| Circuit | Difficulty | Devices | Variables | Design space | Specs | Sims per full evaluation |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | OTA | Easy | 9 | 15 | ≈ 10<sup>29</sup> | 10 | 21 |
 | COMP | Medium | 17 | 25 | ≈ 10<sup>24</sup> | 5 | 12 |
@@ -144,16 +123,11 @@ We evaluate an operational transconductance amplifier (OTA), comparator (COMP), 
 | BGR | Hard | 43 | 31 | ≈ 10<sup>38</sup> | 5 | 12 |
 {: .w-100 }
 
-<figure id="figure-5" class="my-4">
-  <img src="/assets/publications/trace/img/circuit-topologies.png" width="1755" height="1128" alt="Transistor-level schematics for the LDO, comparator, bandgap reference, and operational transconductance amplifier.">
-  <figcaption class="text-muted text-center small mt-2">Circuit topologies. Top row, LDO and comparator. Bottom row, bandgap reference and OTA.</figcaption>
-</figure>
-
-We compare tSS-BO (Gu et al., 2024), TuRBO (Eriksson et al., 2019), and adapted ADO-LLM and LEDRO. TRACE and its ablations use tSS-BO as their backend. Both BO baselines and all ablations use TRACE's phased evaluator. *Initial design + BO* disables online interventions, while *Refine only* and *Explore only* enable their respective operation. We measure testbench–corner simulations and episode wall time from initialization through verified feasibility. Simulation counts capture differences in the cost of individual candidates under phased evaluation.
+Baselines are tSS-BO and TuRBO, and adapted versions of ADO-LLM and LEDRO. TRACE and all ablations use tSS-BO as their backend, and every method shares TRACE's phased evaluator, so differences come from orchestration rather than evaluation. Ablations remove online interventions (*Initial design + BO*) or allow only one of them (*Refine only*, *Explore only*). We measure simulations and wall time from initialization to a verified design.
 
 ### Main results
 
-**Table 2. Complete-episode cost across five runs.** Each cell lists simulations on the first line and minutes on the second. Values are mean ± standard deviation. Bold marks the lowest mean in each circuit and metric.
+**Cost to a verified design, five runs per method and circuit.** Each cell gives simulations (top) and minutes (bottom), mean ± standard deviation; bold marks the lowest mean.
 
 | Method | OTA | COMP | LDO | BGR |
 | --- | ---: | ---: | ---: | ---: |
@@ -168,54 +142,56 @@ We compare tSS-BO (Gu et al., 2024), TuRBO (Eriksson et al., 2019), and adapted 
 | tSS-BO / TRACE | 2.2×<br>2.2× | 5.0×<br>4.0× | 2.1×<br>2.2× | 2.8×<br>1.6× |
 {: .w-100 }
 
-All methods reach verified designs in the main comparison. TRACE uses the fewest simulations on all four circuits and has the lowest mean wall time on three. On COMP, Refine only is marginally faster (18.04 versus 18.12 minutes). tSS-BO requires 2.09–4.96× as many simulations and 1.62–3.96× as much wall time as TRACE. Among the BO baselines, TuRBO has lower costs than tSS-BO on LDO and BGR and higher costs on OTA and COMP. TRACE uses fewer simulations and less wall time than both BO baselines on all four circuits. ADO-LLM and LEDRO take 1.14–2.61× as long. On BGR, TRACE uses 11.1% fewer simulations than ADO-LLM and takes 19.6% less wall time.
+Every method reaches a verified design. TRACE uses the fewest simulations on all four circuits and the least wall time on three; on COMP, Refine only is faster by 0.08 minutes. ADO-LLM and LEDRO take 1.14–2.61× as long as TRACE.
 
-Initial design + BO costs less than the BO baselines across all circuits, and online interventions reduce costs further. In one OTA run, the first batch produced a candidate suitable for warm-starting BO. The agent judged that the design was already close to feasibility, ran three further batches, and reached a verified design within 20 candidates without starting BO. On OTA and COMP, the wall times for full TRACE and Refine only are close.
-
-On LDO, Explore only is the stronger single-action variant. On BGR, Refine only is stronger. Compared with those variants, full TRACE uses 9.8% and 15.3% fewer simulations, respectively, and takes 12.6% and 8.8% less wall time. These results may reflect different bottlenecks across the two circuits. Explore's five-point batches can also improve previously visited regions, so the experiment jointly measures the effects of search breadth and batch size.
+The ablations show where the savings come from. A good LLM-derived initial design already beats both BO baselines, and online intervention cuts cost further. On the easier OTA and COMP, a few local refinements do most of the work, and Refine only comes close to full TRACE. The gap opens on the hard circuits, where **the better single intervention flips**: Explore only on the LDO, Refine only on the BGR. Full TRACE beats each of them by 9.8% and 15.3% in simulations and 12.6% and 8.8% in wall time, because it does not have to commit to either pattern in advance.
 
 <figure id="figure-3" class="my-4">
   <img src="/assets/publications/trace/img/bgr-episodes.png" width="2000" height="1050" alt="Two BGR episodes plot the gap to the 70 dB PSRR target by candidate index, with TRACE interventions and dashed TuRBO trajectories.">
-  <figcaption class="text-muted text-center small mt-2"><strong>Figure 3.</strong> Two BGR episodes track the gap to 70 dB PSRR at 1 kHz in the SS125 corner. Red steps show the best observed gap. Blue arrows connect parents to proposals, and dashed curves show TuRBO. Zero indicates that this individual target was met.</figcaption>
+  <figcaption class="text-muted text-center small mt-2"><strong>Figure 3.</strong> Two BGR episodes tracking the gap to 70 dB PSRR at 1 kHz in the SS125 corner. Red steps show the best observed gap, blue arrows connect parents to proposals, and dashed curves show TuRBO.</figcaption>
 </figure>
 
-In both BGR episodes, a compensation-network probe moves the design to a better branch, followed by local refinements that close the remaining PSRR gap. Each final refinement cites the previous improvement to justify continuing in the same direction. At the same number of candidate evaluations, TuRBO has yet to reach the PSRR target.
+Figure 3 shows the mechanism on the BGR. In both episodes, a probe of the compensation network moves the design onto a better branch, and local refinements, each citing the previous improvement, close the remaining power-supply-rejection gap. At the same number of candidates, TuRBO has not reached the target.
 
-### Diagnostic views and reasoning overhead
+### Do the diagnostic views help the agent decide?
 
-On LDO and BGR, we compare **Full views**, which provides all six diagnostic views, with **Raw records only**, which gives the agent access to the underlying simulation records. Initial designs, BO seeds, observation intervals, and stopping rules are matched across conditions. Each model uses the same version and inference settings across both conditions.
-
-Inference time sums LLM request latency for choosing an action and supplying its arguments. It excludes the time spent executing retrievals, running simulations, and waiting for the optimizer. Record queries count retrieved entries from simulation history or stored records. Episode wall time includes reasoning, simulation, and waiting. In the raw-records condition, the agent can retrieve observations as needed throughout the episode.
+On the LDO and BGR, we compare full views against giving the agent only raw simulation records, with initial designs, BO seeds and stopping rules matched, for two LLMs.
 
 <figure id="figure-4" class="my-4">
   <img src="/assets/publications/trace/img/diagnostic-overhead.png" width="2000" height="502" alt="Three charts compare time per decision, record queries per decision, and total episode time with raw records and full diagnostic views on LDO and BGR.">
-  <figcaption class="text-muted text-center small mt-2"><strong>Figure 4.</strong> Decision and episode costs with raw records or full diagnostic views. Per-decision standard deviations pool decisions across three runs per condition. Episode error bars show the standard deviation across runs.</figcaption>
+  <figcaption class="text-muted text-center small mt-2"><strong>Figure 4.</strong> Decision and episode costs with raw records or full diagnostic views, three runs per condition.</figcaption>
 </figure>
 
-Across the four circuit–model pairs, full views reduce inference time per decision by 33–45% and record queries by 20–56%, with smaller standard deviations in both metrics. Episode wall time falls by 13% on LDO and 12% on BGR for GPT-6 Astra, and by 9% on both circuits for DeepSeek. Both conditions reach verified feasible designs in all three runs for each model and circuit.
+Both conditions reach verified designs in every run, so the views change cost, not feasibility. They cut inference time per decision by 33–45% and record queries by 20–56%, with lower variance, and shorten whole episodes by 9–13%. The extra retrieval under raw records is consistent with the agent rebuilding the same evidence the views supply.
 
-### Recovery from restrictive setups
+### Can TRACE recover from a bad setup?
 
-Four case studies start from deliberately restrictive parameter ranges, with the location of the restriction undisclosed to the agent. BO alone, with Refine, Explore, and Revise disabled, finds no verified design within five hours in any of the four setups. TRACE recovers a verified design in all four.
+We start each circuit from deliberately restrictive parameter ranges without telling the agent where the restriction is. BO alone, with Refine, Explore and Revise disabled, finds no verified design within five hours on any of the four. TRACE recovers all four.
 
-**Table 3. Recovery costs including all revisions.** Ratios compare recovery costs with the unrestricted TRACE mean on the same circuit.
-
-| Circuit | Revisions | Candidates | Candidate ratio | Time (min) | Time ratio |
+| Circuit | Revisions | Candidates | vs. unrestricted TRACE | Time (min) | vs. unrestricted TRACE |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| OTA | 1 | 212 | 3.37 | 73.52 | 2.25 |
-| COMP | 1 | 137 | 3.19 | 33.76 | 1.86 |
-| LDO | 2 | 109 | 1.30 | 51.24 | 0.85 |
-| BGR | 2 | 199 | 2.62 | 78.10 | 1.19 |
+| OTA | 1 | 212 | 3.37× | 73.5 | 2.25× |
+| COMP | 1 | 137 | 3.19× | 33.8 | 1.86× |
+| LDO | 2 | 109 | 1.30× | 51.2 | 0.85× |
+| BGR | 2 | 199 | 2.62× | 78.1 | 1.19× |
 {: .w-100 }
 
-On COMP, reducing the input-pair length improves delay, and the design still misses the target at the shortest permitted length. This motivates extending the range. On LDO, PSRR degrades under heavy load, motivating an expanded sizing range for the pass device. In each case, simulation feedback guides the configuration change while the original acceptance contract remains in force. The PDF appendix traces the corresponding interventions on OTA and BGR.
+Each revision follows circuit evidence. On COMP, delay keeps improving as the input-pair length shrinks but still misses the target at the lower bound, which justifies extending that range. On the LDO, power-supply rejection collapses under heavy load, which justifies a wider sizing range for the pass device. The acceptance contract is unchanged throughout.
 
-## 5. Discussion and Conclusion
+## 6. Conclusion
 
-The experiments show where adapting interventions changes sizing cost. A few local refinements suffice on easier circuits, and the benefit of combining operations grows on LDO and BGR. The diagnostic views reduce the amount of simulation history the agent retrieves and the time it spends making decisions. Frozen decision briefs and attribution of delayed results allow individual decisions to be replayed and the final design to be verified against simulator records.
+TRACE treats LLM involvement in Bayesian optimization as a sequence of scoped decisions rather than a fixed role. Reading bounded diagnostic views together with circuit context, the agent decides when to wait, refine, explore or revise the task, and every decision remains tied to the evidence it used. Across four circuits in a 28 nm process, this returns verified designs at the lowest simulation cost of all compared methods, recovers from restrictive setups that stop BO entirely, and keeps each episode replayable and checkable against simulator records.
 
-The main comparison covers four circuits and five runs per method and circuit. Broader coverage and more repeats would clarify how these results generalize. Task revision succeeds in all tested cases and requires additional candidate evaluations. Diagnostics tailored to sizing could help detect configuration defects earlier and reduce recovery costs.
+[Download the full paper, with references and appendices (PDF)]({{ '/assets/files/TRACE.pdf' | relative_url }}){: download="TRACE.pdf" } [Download BibTeX]({{ '/assets/files/TRACE.bib' | relative_url }}){: .ms-3 download="TRACE.bib" }
 
-Beyond individual episodes, records accumulated across circuits and topologies could help identify when particular interventions are useful and which lessons transfer to new sizing tasks. An agent could consult earlier outcomes when making later decisions. Testing that reuse would show whether orchestration improves as experience accumulates.
+## Limitations and Future Work
 
-[Download the full manuscript, references, and appendices (PDF)]({{ '/assets/files/TRACE.pdf' | relative_url }}){: download="TRACE.pdf" } [Download BibTeX]({{ '/assets/files/TRACE.bib' | relative_url }}){: .ms-3 download="TRACE.bib" }
+**Limitations.** The main comparison covers four circuits in one process with one LLM and five runs each, and because intervention results also feed the surrogate, credit for individual decisions is observational. Recovering from a restrictive setup worked in all four cases but cost up to 3.4× the candidates of an unrestricted run.
+
+**Future work.**
+
+- **Learning across episodes.** Each episode currently starts fresh. Decision records gathered across circuits and topologies could show when each intervention pays off, so the agent can consult earlier outcomes and orchestration improves with experience beyond the base model.
+- **Earlier detection of bad setups.** Diagnostics tailored to circuit sizing, for example on device operating regions or matching structure, could spot configuration defects before BO spends its budget, lowering the cost of revision.
+- **Adaptive diagnostic views.** The views' windows and limits are fixed by design. Adapting them to the circuit and the phase of the search could keep evidence bounded while losing less of it.
+- **Cleaner attribution.** Separating Explore's breadth from its batch size, and running matched episodes that differ in a single decision, would turn observational credit into measured effects.
+- **Broader evaluation.** More circuits, processes, LLMs and repeats, together with integration of cheaper evaluation schemes such as staged early exit, would show how far the gains generalize.

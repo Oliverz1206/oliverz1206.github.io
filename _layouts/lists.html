@@ -66,22 +66,25 @@ layout: page
               {{- l1 | escape -}}{% if t1.zh %} · <span lang="zh">{{ t1.zh | escape }}</span>{% endif -%}
             </a>
           </div>
-          <span class="l1-count text-muted small">
-            {% if l2_all.size > 0 %}{{ l2_all.size }} categories,{% endif %}
-            {{ sub_posts.size }} post{% if sub_posts.size > 1 %}s{% endif %}
-          </span>
           {% if t1.desc %}<div class="l1-description" lang="zh">{{ t1.desc | escape }}</div>{% endif %}
         </div>
-        <button type="button" class="btn btn-link text-reset p-0 border-0 list-toggle flex-shrink-0"
-                data-bs-toggle="collapse" data-bs-target="#{{ l1_collapse_id }}"
-                aria-controls="{{ l1_collapse_id }}" aria-expanded="true"
-                aria-label="Toggle {{ l1 | escape }}">
-          <i class="fas fa-angle-right fa-fw list-chevron" aria-hidden="true"></i>
-        </button>
+        <div class="d-flex align-items-center flex-shrink-0 gap-2">
+          <span class="l1-count text-muted small">
+            {% if l2_all.size > 0 %}
+              <span>{{ l2_all.size }} categor{% if l2_all.size == 1 %}y{% else %}ies{% endif %}<span class="d-none d-sm-inline">,</span></span>
+            {% endif %}
+            <span>{{ sub_posts.size }} post{% if sub_posts.size != 1 %}s{% endif %}</span>
+          </span>
+          <button type="button" class="btn btn-link text-reset p-0 border-0 list-toggle collapsed"
+                  data-bs-toggle="collapse" data-bs-target="#{{ l1_collapse_id }}"
+                  aria-controls="{{ l1_collapse_id }}" aria-expanded="false"
+                  aria-label="Toggle {{ l1 | escape }}">
+            <i class="fas fa-angle-right fa-fw list-chevron" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
 
-      <!-- L1 面板默认展开 -->
-      <div id="{{ l1_collapse_id }}" class="collapse show">
+      <div id="{{ l1_collapse_id }}" class="collapse" data-list-path="{{ _l1_url | relative_url | escape }}">
         <ul class="list-group">
 
           {%- comment -%} 直接挂在 L1 的文章（无 L2） {%- endcomment -%}
@@ -120,7 +123,7 @@ layout: page
                 </span>
               </div>
 
-              <ul class="list-group ms-3 mt-2 collapse" id="{{ l2_collapse_id }}">
+              <ul class="list-group ms-3 mt-2 collapse" id="{{ l2_collapse_id }}" data-list-path="{{ _l2_url | relative_url | escape }}">
                 {% for post in posts_l2 %}
                   <li class="list-group-item">
                     <i class="far fa-file fa-fw"></i>
