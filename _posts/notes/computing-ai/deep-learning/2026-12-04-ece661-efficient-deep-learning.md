@@ -3,13 +3,13 @@ title: "Efficient Deep Learning: Hardware, Sparsity & Quantization | 高效深�
 date: 2026-12-04 00:04:00 +0800
 note_order: 43
 slug: efficient-deep-learning
-categories: [Notes, "Computing & AI", "Machine Learning"]
+categories: [Notes, "Computing & AI", "Deep Learning"]
 tags: [notes, ece661, deep learning, hardware, tpu, pruning, sparsity, quantization]
 description: ECE661 第四篇。从深度学习的能耗问题出发，比较 CPU、GPU 与 TPU 脉动阵列，再按 Deep Compression 的流水线整理剪枝、权重共享与 Huffman 编码，从 L0 到 Lasso、组 Lasso、核范数与 Hoyer 正则化讲稀疏化，用近端梯度与软阈值、截断 L1、随机门和动态网络讲稀疏优化，最后整理定点量化、二值与三值网络、非线性与混合精度量化，并附 ResNet-20 剪枝与量化实验结果。
 math: true
 ---
 
-本篇对应 ECE661 第 11–15 讲。目录见 [从线性模型到卷积神经网络]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-cnn-fundamentals.md %})。GPU 的体系结构细节见 [GPGPU 编程模型与架构]({% link _posts/notes/computing-ai/computer-systems/2026-12-04-aca-gpgpu.md %})。
+本篇对应 ECE661 第 11–15 讲。目录见 [从线性模型到卷积神经网络]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-cnn-fundamentals.md %})。GPU 的体系结构细节见 [GPGPU 编程模型与架构]({% link _posts/notes/computing-ai/computer-systems/2026-12-04-aca-gpgpu.md %})。
 
 ## 为什么关心效率
 {: #motivation }

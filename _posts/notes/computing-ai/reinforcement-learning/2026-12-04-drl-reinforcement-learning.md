@@ -3,13 +3,13 @@ title: "Deep Reinforcement Learning | 深度强化学习：MDP、Q 学习与 DQN
 date: 2026-12-04 00:06:00 +0800
 note_order: 46
 slug: deep-q-learning
-categories: [Notes, "Computing & AI", "Machine Learning"]
+categories: [Notes, "Computing & AI", "Reinforcement Learning"]
 tags: [notes, reinforcement learning, mdp, q-learning, dqn, gym]
 description: 剑桥大学 Pietro Liò 教授 2022 年寒假深度强化学习课程的整理。从强化学习与监督学习的区别、马尔可夫决策过程、回报与价值函数、贝尔曼方程讲到表格 Q 学习和 ε-贪心探索，再到 DQN 的帧堆叠、经验回放与目标网络，以及样本效率、迁移、奖励设计和可解释性等局限；附 Gym 的 MountainCar 环境、俄罗斯方块示例和我的 Flappy Bird DQN 项目，最后补充 DQN 之后的主要算法和强化学习在 EDA 中的应用。
 math: true
 ---
 
-本篇来自 2022 年寒假剑桥大学 Pietro Liò 教授的“深度强化学习”课程。它用到的卷积网络与训练方法见 [ECE661 系列]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-cnn-fundamentals.md %})，课程项目见 [Flappy Bird DQN]({% link _posts/projects/2022-03-05-flappy-bird-reinforcement-learning.md %})。
+本篇来自 2022 年寒假剑桥大学 Pietro Liò 教授的“深度强化学习”课程。它用到的卷积网络与训练方法见 [ECE661 系列]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-cnn-fundamentals.md %})，课程项目见 [Flappy Bird DQN]({% link _posts/projects/2022-03-05-flappy-bird-reinforcement-learning.md %})。
 
 ## 强化学习是什么
 {: #what-is-rl }

@@ -3,7 +3,7 @@ title: "From Linear Models to CNNs | 从线性模型到卷积神经网络"
 date: 2026-12-04 00:01:00 +0800
 note_order: 40
 slug: linear-models-to-cnns
-categories: [Notes, "Computing & AI", "Machine Learning"]
+categories: [Notes, "Computing & AI", "Deep Learning"]
 tags: [notes, ece661, deep learning, cnn, convolution, backpropagation]
 description: ECE661 第一篇。梳理神经网络从 Adaline、LMS、Madaline 到反向传播和卷积网络的发展脉络，说明全连接层处理图像的困难，整理卷积的步长、填充与形状规则、多通道卷积层的参数量与乘加量、池化与全连接层，以及 LeNet-5 的结构。
 math: true
@@ -14,12 +14,12 @@ math: true
 | 篇目 | 内容 | 课程讲次 |
 | --- | --- | --- |
 | 本篇 | 线性模型、反向传播、卷积与 CNN 组件 | 第 1–4 讲 |
-| [训练卷积神经网络]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-training-cnns.md %}) | 网络设计、激活与初始化、损失与优化器、正则化、BN、数据与超参数 | 第 5–6 讲 |
-| [网络结构：CNN、RNN 与 Transformer]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-architectures.md %}) | 经典与紧凑 CNN、RNN/LSTM、注意力、BERT/GPT 与 LLM | 第 7–10 讲 |
-| [深度学习硬件与模型压缩]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-efficient-deep-learning.md %}) | CPU/GPU/TPU、剪枝与稀疏、量化 | 第 11–15 讲 |
-| [对抗鲁棒性与 AutoML]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-security-and-automl.md %}) | 对抗攻击与防御、后门、超参数优化与 NAS | 第 16–20 讲 |
+| [训练卷积神经网络]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-training-cnns.md %}) | 网络设计、激活与初始化、损失与优化器、正则化、BN、数据与超参数 | 第 5–6 讲 |
+| [网络结构：CNN、RNN 与 Transformer]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-architectures.md %}) | 经典与紧凑 CNN、RNN/LSTM、注意力、BERT/GPT 与 LLM | 第 7–10 讲 |
+| [深度学习硬件与模型压缩]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-efficient-deep-learning.md %}) | CPU/GPU/TPU、剪枝与稀疏、量化 | 第 11–15 讲 |
+| [对抗鲁棒性与 AutoML]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-security-and-automl.md %}) | 对抗攻击与防御、后门、超参数优化与 NAS | 第 16–20 讲 |
 
-感知机、LMS 和多层感知机反向传播的逐步推导已经整理在 [Neurons & Perceptrons]({% link _posts/notes/computing-ai/machine-learning/2026-12-02-eeee3077-neurons-and-perceptrons.md %}) 和 [Backpropagation & RBF Networks]({% link _posts/notes/computing-ai/machine-learning/2026-12-02-eeee3077-backpropagation-and-rbf.md %})，本篇只补充 ECE661 的视角。用卷积网络近似价值函数的强化学习见 [深度强化学习]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-drl-reinforcement-learning.md %})。
+感知机、LMS 和多层感知机反向传播的逐步推导已经整理在 [Neurons & Perceptrons]({% link _posts/notes/computing-ai/machine-learning/2026-12-02-eeee3077-neurons-and-perceptrons.md %}) 和 [Backpropagation & RBF Networks]({% link _posts/notes/computing-ai/machine-learning/2026-12-02-eeee3077-backpropagation-and-rbf.md %})，本篇只补充 ECE661 的视角。用卷积网络近似价值函数的强化学习见 [深度强化学习]({% link _posts/notes/computing-ai/reinforcement-learning/2026-12-04-drl-reinforcement-learning.md %})。
 
 ## 发展脉络
 {: #history }

@@ -3,13 +3,13 @@ title: "Network Architectures: CNNs, RNNs & Transformers | 网络结构：CNN、
 date: 2026-12-04 00:03:00 +0800
 note_order: 42
 slug: cnn-rnn-transformer-architectures
-categories: [Notes, "Computing & AI", "Machine Learning"]
+categories: [Notes, "Computing & AI", "Deep Learning"]
 tags: [notes, ece661, deep learning, resnet, mobilenet, LSTM, attention, transformer, LLM]
 description: ECE661 第三篇。按 ImageNet 冠军的演进整理 AlexNet、VGG、GoogLeNet 瓶颈结构、ResNet 残差学习与 DenseNet，计算深度可分离卷积等紧凑结构的参数与乘加量，再从词向量、普通 RNN 与时间反向传播、梯度消失与 LSTM 讲到注意力、自注意力与 Transformer、BERT 与 GPT、LoRA 和 ViT，并附 IMDB 情感分类作业的观察。
 math: true
 ---
 
-本篇对应 ECE661 第 7–10 讲。目录见 [从线性模型到卷积神经网络]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-cnn-fundamentals.md %})。
+本篇对应 ECE661 第 7–10 讲。目录见 [从线性模型到卷积神经网络]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-cnn-fundamentals.md %})。
 
 ## 经典 CNN 结构
 {: #classic-cnns }

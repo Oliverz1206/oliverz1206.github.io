@@ -3,13 +3,13 @@ title: "Robustness, Security & AutoML | 深度学习的鲁棒性、安全与 Aut
 date: 2026-12-04 00:05:00 +0800
 note_order: 44
 slug: adversarial-robustness-and-automl
-categories: [Notes, "Computing & AI", "Machine Learning"]
+categories: [Notes, "Computing & AI", "Deep Learning"]
 tags: [notes, ece661, deep learning, adversarial examples, robustness, backdoor, automl, nas]
 description: ECE661 第五篇。先用威胁模型把深度学习系统的攻击分为推理时的规避攻击、训练时的投毒与后门、隐私泄露和分布外输入，整理 FGSM、FGM、BIM、PGD、CW 等白盒攻击与零阶优化、迁移攻击等黑盒攻击，再讲对抗训练、TRADES、快速对抗训练、DVERGE 集成和随机平滑，以及后门的注入与防御；最后整理超参数优化、自动数据增强与神经结构搜索，并附 FashionMNIST 对抗攻防作业的结果。
 math: true
 ---
 
-本篇对应 ECE661 第 16–20 讲。目录见 [从线性模型到卷积神经网络]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-cnn-fundamentals.md %})。
+本篇对应 ECE661 第 16–20 讲。目录见 [从线性模型到卷积神经网络]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-cnn-fundamentals.md %})。
 
 ## 深度学习系统的威胁
 {: #threats }

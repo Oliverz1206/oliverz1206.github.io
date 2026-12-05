@@ -3,13 +3,13 @@ title: "Training CNNs | 训练卷积神经网络：设计、优化器、正则�
 date: 2026-12-04 00:02:00 +0800
 note_order: 41
 slug: training-cnns
-categories: [Notes, "Computing & AI", "Machine Learning"]
+categories: [Notes, "Computing & AI", "Deep Learning"]
 tags: [notes, ece661, deep learning, optimizer, regularization, batch normalization, hyperparameter tuning]
 description: ECE661 第二篇。按“训练一个 CNN 要做哪些决定”的顺序，整理网络宽深的经验规则、激活函数与权重初始化、交叉熵损失与初始损失检查、SGD 到 Adam 的优化器、梯度裁剪、L1/L2 正则化、Dropout 与反向 Dropout、批归一化、标签平滑、数据归一化与增强，以及学习率和正则化强度的调参，并附上 CIFAR-10 作业中的实验结果。
 math: true
 ---
 
-本篇对应 ECE661 第 5–6 讲。目录见 [从线性模型到卷积神经网络]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-cnn-fundamentals.md %})。课程把这两讲称为“照看 CNN 的训练”：网络能不能训好，很大程度上取决于这些看似琐碎的工程决定。
+本篇对应 ECE661 第 5–6 讲。目录见 [从线性模型到卷积神经网络]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-cnn-fundamentals.md %})。课程把这两讲称为“照看 CNN 的训练”：网络能不能训好，很大程度上取决于这些看似琐碎的工程决定。
 
 ## 网络设计的经验规则
 {: #design }
@@ -136,7 +136,7 @@ $$K$$ 为类别数，$$\epsilon$$ 通常取 0.1。
 超参数是人工设置、不参与训练的参数：学习率、正则化强度、Dropout 率、优化器，乃至网络结构本身。
 
 - **学习率最敏感**，只能调一个时就调学习率。太大损失发散，太小收敛慢且可能停在次优解。带动量的 SGD 可以从 0.01 开始，Adam 从 $$10^{-3}$$ 开始；优化算法越复杂，合适的学习率一般越小。训练中按计划衰减学习率（例如每若干个 epoch 乘以 0.1）通常能提高最终精度。
-- **搜索方式**：网格搜索与随机搜索。随机搜索在重要超参数的维度上采样更密，理论上更有效；实践中常用网格搜索配合经验取值（学习率 0.1、0.01、0.001，权重衰减 $$5\times10^{-4}$$、$$10^{-4}$$、$$5\times10^{-5}$$）。系统化的超参数优化见 [对抗鲁棒性与 AutoML]({% link _posts/notes/computing-ai/machine-learning/2026-12-04-ece661-security-and-automl.md %})。
+- **搜索方式**：网格搜索与随机搜索。随机搜索在重要超参数的维度上采样更密，理论上更有效；实践中常用网格搜索配合经验取值（学习率 0.1、0.01、0.001，权重衰减 $$5\times10^{-4}$$、$$10^{-4}$$、$$5\times10^{-5}$$）。系统化的超参数优化见 [对抗鲁棒性与 AutoML]({% link _posts/notes/computing-ai/deep-learning/2026-12-04-ece661-security-and-automl.md %})。
 - **结构调整**：训练和验证精度都低说明欠拟合，应增加层数或通道数；出现明显的泛化差距说明过拟合，应减小容量或加强正则化。
 
 ### 作业实验：CIFAR-10 上的 SimpleNN

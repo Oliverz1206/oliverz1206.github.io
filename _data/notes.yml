@@ -20,12 +20,13 @@
     - {name: "Probability, Statistics & Data", zh: 概率、统计与数据分析}
 - name: Circuits & Electronics
   zh: 电路与电子
-  desc: 电路定律与暂态、电子材料与半导体器件、晶体管放大器与运放、数字逻辑、CMOS 数字集成电路设计
+  desc: 电路定律与暂态、电子材料与半导体器件、晶体管放大器与运放、CMOS 模拟与数字集成电路设计、物理设计自动化
   topics:
     - {name: Circuit Analysis, zh: 电路分析}
     - {name: Semiconductor Devices, zh: 半导体器件}
     - {name: Electronic Materials, zh: 电子材料}
     - {name: Analogue Circuits, zh: 模拟电路}
+    - {name: Analog IC Design, zh: 模拟集成电路设计}
     - {name: Digital Electronics, zh: 数字电子}
     - {name: Digital IC Design, zh: 数字集成电路设计}
     - {name: Physical Design Automation, zh: 物理设计自动化}
@@ -54,9 +55,11 @@
     - {name: Power Systems & Renewables, zh: 电网与新能源}
 - name: Computing & AI
   zh: 计算与人工智能
-  desc: 神经网络与机器学习、计算机系统结构、嵌入式与物联网系统
+  desc: 机器学习、深度学习与强化学习、计算机系统结构、嵌入式与物联网系统
   topics:
     - {name: Machine Learning, zh: 机器学习}
+    - {name: Deep Learning, zh: 深度学习}
+    - {name: Reinforcement Learning, zh: 强化学习}
     - {name: Computer Systems, zh: 计算机系统}
     - {name: "Embedded & IoT Systems", zh: 嵌入式与物联网系统}
 - name: Programming
